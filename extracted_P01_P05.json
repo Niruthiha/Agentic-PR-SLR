@@ -1,0 +1,1488 @@
+[
+  {
+    "id": "P01",
+    "primary_outcome": "Development velocity and software quality (maintainability) impact of coding agent adoption",
+    "binary_categories": "--- (Repo-level DiD, no binary PR labels)",
+    "continuous_metrics": "Monthly commit counts, lines added, SonarQube warnings, duplicate-line density, cognitive complexity, comment line density",
+    "granularity": "Repo-level (repository-month)",
+    "validation": "N",
+    "rqs": "1, 3, 5",
+    "data_source_overlap": {
+      "dataset": "AIDev v3",
+      "dataset_reasoning": "[Section 3.1: 'We build on the AIDev dataset (v3) [28], which links GitHub repositories to AI-generated pull requests']; also extended with GHArchive for control activity series",
+      "shares_with": [
+        "P03",
+        "P05",
+        "P06",
+        "P09",
+        "P10",
+        "P11",
+        "P13",
+        "P14",
+        "P16",
+        "P20",
+        "P23"
+      ],
+      "shares_with_reasoning": "[Among the 25-paper corpus, AIDev (full or its subsets) is reused by the listed papers per review metadata main.txt; P01 uses full AIDev v3, not only the AIDev-POP subset]",
+      "independent_subset": "Restricted to repositories with >=10 stars and >=10 agentic PRs; GHArchive-derived control repositories matched via propensity scores (401 AF + 117 IF treated repos vs. 679 controls) [Section 3.1]"
+    },
+    "ai_attribution_method": "Inherits AIDev v3 bot-account taxonomy (Claude, Copilot, Cursor, Devin, Codex) plus an extended cascading strategy: (1) branch prefixes (cursor/, claude/); (2) PR author logins (codegen-sh, tembo-io); (3) first-commit author names (google-labs-jules[bot], claude[bot]); (4) GitHub actor type bot; (5) default to human. Adds Claude-specific detection via PR description / commit signature 'Generated with Claude Code' and 'Co-Authored-By: Claude <no-reply@anthropic.com>' [Section 3.1]",
+    "rq3_advanced_effort": {
+      "effort_proxies_reported": {
+        "proxy_list": "monthly commit count, lines added, static-analysis warnings, cognitive complexity, duplicate-line density, comment line density",
+        "primary_proxy_family": "Quality",
+        "comparison_scope": "MCI (High vs Low MCI)",
+        "direct_quote": "We measure development velocity via monthly commit counts and lines added; software quality via static-analysis warnings, duplicated-line density, and cognitive complexity using SonarQube."
+      },
+      "effort_timeline": {
+        "pre_review_triage_evidence": null,
+        "pre_review_quote": null,
+        "active_iteration_evidence": "The greater maturity of IF repos (higher stars, forks, PR volume; from Table 1) likely constrains how aggressively agentic changes can be merged, so that localized speedups are offset by triage and review overhead.",
+        "active_iteration_quote": "the greater maturity of IF repos (higher stars, forks, PR volume; from Table 1) likely constrains how aggressively agentic changes can be merged, so that localized speedups are offset by triage and review overhead.",
+        "post_merge_remediation": "Persistent quality risks including static-analysis warnings rising ~18% and cognitive complexity rising ~39% across both AF and IF repositories, representing sustained post-merge technical debt.",
+        "post_merge_quote": "quality risks are persistent across settings, with static-analysis warnings and cognitive complexity rising by roughly 18% and 39%, indicating sustained agent-induced technical debt even when velocity advantages fade."
+      },
+      "rework_attribution": {
+        "requires_revision_percentage": null,
+        "agent_authored_revisions_percentage": null,
+        "rework_magnitude": "Static-analysis warnings +17.73% (AF) / +19.00% (IF); Code Complexity +34.85% (AF) / +42.87% (IF) average post-adoption",
+        "qualitative_notes": "Study is repo-level DiD; does not track per-PR revision cycles. Quality degradation is framed as accumulated technical debt requiring future remediation effort rather than rework of individual PRs.",
+        "supporting_quote": "agents accelerate the introduction of code that raises long-term cognitive and maintenance load."
+      },
+      "baseline_comparison": {
+        "agentic_vs_human_direction": "Mixed",
+        "key_delta": "AF repos: +36.25% commits, +76.59% lines added, +17.73% static warnings, +34.85% code complexity. IF repos: +3.06% commits, -6.34% lines added, +19.00% static warnings, +42.87% code complexity.",
+        "supporting_quote": "AF repositories experience a spike at t=0 (about +111% commits; +216% lines added) and persistently elevated activity... IF repositories show only a short-lived bump around adoption (commits +16\u201328% at t=0\u20132) before estimates return near zero and eventually turn negative."
+      },
+      "agent_variance": {
+        "cross_agent_effort_reported": false,
+        "fastest_agent": null,
+        "slowest_agent": null,
+        "statistical_test": "Borusyak et al. imputation-based DiD estimator; propensity-score matching; standard errors clustered at repository level",
+        "supporting_quote": "We estimate effects using DiD with staggered adoption: later adopters serve as controls for earlier adopters prior to adoption; never-adopters provide additional counterfactuals."
+      },
+      "cognitive_friction": {
+        "hallucination_tax": null,
+        "hallucination_quote": null,
+        "alien_logic_or_style": "Persistent cognitive complexity increases (up to +49% by t=5 in AF; +15% to +62% in IF) suggest reviewers face structurally more complex code introduced by agents.",
+        "trust_deficit": "Complexity-aware review of agent pull requests highlighted as a needed safeguard, implying reviewers must exert extra effort to assess agent code.",
+        "trust_deficit_quote": "AI adoption will need to be paired with strong quality safeguards (e.g., complexity-aware review of agent pull requests, routine refactoring, comprehensive automated tests) to prevent accumulating complexity debt."
+      },
+      "rubber_stamping_evidence": {
+        "exists": false,
+        "fast_merge_metrics": null,
+        "rapid_deletion_metrics": null,
+        "supporting_quote": null
+      },
+      "effort_prediction_model": {
+        "model_exists": false,
+        "model_type": null,
+        "top_features": null,
+        "performance_metric": null,
+        "supporting_quote": null
+      },
+      "automation_and_governance_mitigation": {
+        "ci_cd_reliance": null,
+        "auto_merge_policies": null,
+        "access_control": null,
+        "supporting_quote": "provenance tracking, transparency of agent-generated changes, and review practices that emphasize human oversight are still essential to avoid debt."
+      }
+    },
+    "rq4_advanced_success_factors": {
+      "aggregate_success_metrics": {
+        "overall_acceptance_rate": null,
+        "fast_merge_definition": null,
+        "evidence_basis": "Repo-level staggered difference-in-differences (DiD) design; no PR-level merge/reject classification. Success is operationalised as post-adoption changes in monthly commit counts and lines added at the repository level.",
+        "supporting_quote": null
+      },
+      "human_baseline_comparison": {
+        "human_acceptance_rate": null,
+        "agentic_vs_human_direction": "Mixed",
+        "key_delta": "AF repositories: +36.25% commits, +76.59% lines added post-adoption vs. matched controls. IF repositories: +3.06% commits, -6.34% lines added \u2014 minimal or negative velocity delta relative to controls.",
+        "supporting_quote": "AF repositories experience a spike at t=0 (about +111% commits; +216% lines added) and persistently elevated activity... IF repositories show only a short-lived bump around adoption (commits +16\u201328% at t=0\u20132) before estimates return near zero and eventually turn negative."
+      },
+      "agent_specific_success": {
+        "highest_performing_agent": null,
+        "lowest_performing_agent": null,
+        "evidence_type": null,
+        "paradigm_explanation": null,
+        "supporting_quote": null
+      },
+      "domain_and_task_amenability": {
+        "highly_amenable_tasks": "Repositories that are new to AI tooling (agent-first, AF) see the largest velocity gains, suggesting that greenfield or low-AI-saturation contexts are most amenable to agent contributions.",
+        "low_amenability_tasks": "Repositories with prior IDE-based AI tool usage (IDE-first, IF) show minimal or negative velocity impacts, indicating AI-saturated environments limit the incremental value of autonomous agents.",
+        "task_complexity_notes": "More mature IF repositories (higher stars, forks, PR volume) constrain how aggressively agentic changes can be merged, suggesting complex, well-governed projects are less amenable.",
+        "supporting_quote": "The greater maturity of IF repos (higher stars, forks, PR volume; from Table 1) likely constrains how aggressively agentic changes can be merged, so that localized speedups are offset by triage and review overhead."
+      },
+      "pr_artifact_characteristics": {
+        "size_and_scope": "Not studied at PR level; repo-level DiD captures aggregate commit and line-addition throughput rather than individual PR size.",
+        "deletion_aversion": null,
+        "code_complexity_impact": "Agent-generated code persistently raises cognitive complexity (AF: +34.85% average; reaching ~+49% by t=5; IF: +42.87% average, ranging +15% to +62% over t=1 to t=6), indicating that PRs introduce structurally more complex code.",
+        "test_presence_impact": null,
+        "supporting_quote": "Across both AF and IF repositories, static-analysis warnings rise by about 18% and cognitive complexity by roughly 39%."
+      },
+      "context_and_prompt_signals": {
+        "issue_linkage_effect": null,
+        "plan_presence_effect": null,
+        "description_quality": null,
+        "supporting_quote": null
+      },
+      "governance_and_triage": {
+        "repo_maturity_factors": "Prior AI IDE usage (IF status) is the primary moderator: IF repos are more starred, forked, and PR-active, and their maturity constrains the throughput gains from agent adoption. AF repos (no prior AI exposure) benefit most.",
+        "ci_cd_gating": null,
+        "self_merge_bias": null,
+        "supporting_quote": "agent adoption yields sustained velocity gains only when not preceded by IDE-based AI tooling."
+      },
+      "trust_vs_triviality": {
+        "rubber_stamping_risk": null,
+        "trivial_code_bias": null,
+        "supporting_quote": null
+      },
+      "post_merge_quality": {
+        "technical_debt_introduced": "Static-analysis warnings +17.73% (AF) / +19.00% (IF); cognitive complexity +34.85% (AF) / +42.87% (IF) on average post-adoption. Both effects are persistent across the 6-month event-study window.",
+        "symbol_or_code_survival": null,
+        "revision_required_post_merge": "Persistent complexity accumulation implies ongoing maintenance burden; study does not track explicit rework events but characterises the debt as sustained.",
+        "supporting_quote": "quality risks are persistent across settings, with static-analysis warnings and cognitive complexity rising by roughly 18% and 39%, indicating sustained agent-induced technical debt even when velocity advantages fade."
+      },
+      "temporal_evolution": {
+        "improving_agents": null,
+        "plateauing_agents": "IF repositories show a short-lived bump at adoption then declining velocity (commits ~-35%, lines ~-61% by t=6), consistent with plateauing or reversal of agent-driven throughput.",
+        "longitudinal_notes": "Staggered DiD design with 6-month event-study window. AF repos show sustained velocity gains and accumulating complexity; IF repos show transient velocity then net negative, but similarly persistent complexity growth. Adoption wave concentrated in April\u2013June 2025.",
+        "supporting_quote": "IF repositories show only a short-lived bump around adoption (commits +16\u201328% at t=0\u20132) before estimates return near zero and eventually turn negative (lines ~-61%, commits ~-35% by t=6)."
+      }
+    },
+    "rq5_gaps": {
+      "acknowledged_limitations": [
+        {
+          "theme": "granularity",
+          "limitation_text": "The study measures only repository-level monthly outcomes and cannot directly measure usage intensity or developer-level interactions.",
+          "supporting_quote": "While we cannot directly measure usage intensity or developer-level interactions, staggered adoption and matching on pre-treatment dynamics strengthen the causal interpretation of our findings."
+        },
+        {
+          "theme": "other",
+          "limitation_text": "Isolated significant pre-treatment coefficients in static-analysis warnings and code complexity suggest that untreated potential outcomes are not fully captured by additive fixed effects.",
+          "supporting_quote": "We also observe isolated significant pre-treatment coefficients in static-analysis warnings and code complexity, suggesting that untreated potential outcomes are not fully captured by additive fixed effects, reflecting systematic mean differences between treated and matched controls. These are not pervasive enough to indicate a sustained pre-trend or clear violation of parallel trends, but they are concerning and highlight a limitation of our quasi-experimental design and the underlying data."
+        },
+        {
+          "theme": "longitudinal",
+          "limitation_text": "The study observes only six months post-adoption and calls for longer follow-up to assess trajectory evolution.",
+          "supporting_quote": "Future work should follow post-adoption trajectories over longer horizons and examine collaborative patterns that balance acceleration with sustained code quality."
+        }
+      ],
+      "future_work_stated": [
+        {
+          "theme": "longitudinal",
+          "future_work_text": "Future work should track post-adoption trajectories over longer time horizons beyond the six-month window studied.",
+          "supporting_quote": "Future work should follow post-adoption trajectories over longer horizons and examine collaborative patterns that balance acceleration with sustained code quality."
+        },
+        {
+          "theme": "multiagent",
+          "future_work_text": "Future work should examine collaborative patterns between agents and human developers that balance acceleration with sustained code quality.",
+          "supporting_quote": "Future work should follow post-adoption trajectories over longer horizons and examine collaborative patterns that balance acceleration with sustained code quality."
+        }
+      ],
+      "validity_threats": {
+        "internal": "Attribution errors in identifying the earliest agentic PR introduce noise in treatment timing rather than systematic bias, likely attenuating effects toward zero. Pre-treatment coefficient anomalies in static-analysis warnings and complexity suggest parallel trends may not hold perfectly.",
+        "external": "Results are derived from open-source GitHub repositories with at least 10 stars and 10 agentic PRs, which may not generalize to proprietary or enterprise codebases.",
+        "construct": "Agent adoption is defined as the first observable agent-generated PR, which may not capture true adoption timing if early PRs were missed; IDE exposure is inferred from configuration artifact presence rather than confirmed usage.",
+        "conclusion": "The imputation-based DiD estimator of Borusyak et al. is used to avoid biases of traditional two-way fixed effects under staggered adoption, and standard errors are clustered at the repository level; however, isolated pre-treatment significance remains unexplained."
+      },
+      "dataset_limitations": "Uses AIDev dataset (v3) covering GitHub repositories from January 2024 through November 2025 with at least 10 stars and 10 agentic PRs; restricted to open-source repositories only; left-censoring is partially mitigated by retrospective parsing but AIDev coverage begins December 2024.",
+      "generalizability_scope": "Open-source GitHub repositories with at least 10 stars adopting coding agents (Claude, Copilot, Cursor, Devin, Codex, Jules, OpenHands, Codegen, Cosine, Tembo) primarily between April\u2013July 2025; findings cover 401 agent-first and 117 IDE-first treated repositories.",
+      "replication_package": true,
+      "agent_coverage_gaps": [],
+      "methodological_monoculture": "The study relies entirely on the AIDev dataset (v3) without independent data collection; all treated and control repositories are drawn from the same GitHub-based pipeline, mirroring the AIDev paradigm used by concurrent MSR 2026 papers.",
+      "socio_technical_blindspots": "The study does not measure developer trust dynamics, reviewer cognitive load, or organizational decision-making around agent adoption; it also does not capture how individual developers perceive or interact with agent-generated PRs, nor enterprise governance factors.",
+      "inferred_gaps": [
+        {
+          "theme": "cognitive",
+          "gap_description": "Reviewer mental load and fatigue caused by the increased volume of agent-generated PRs are not measured.",
+          "evidence": "The study finds a 36\u201377% increase in commits and lines added for agent-first repositories but does not track any reviewer-side workload or cognitive effects of processing this surge."
+        },
+        {
+          "theme": "runtime",
+          "gap_description": "Post-merge runtime behavior and production-level defect rates are entirely unobserved; only static-analysis proxies are used.",
+          "evidence": "Quality outcomes are measured via SonarQube static-analysis warnings and cognitive complexity, with no runtime or test-failure data collected."
+        },
+        {
+          "theme": "selfcorrect",
+          "gap_description": "Agent self-correction loops and revision cycles within a single PR are invisible at the monthly repository-level granularity.",
+          "evidence": "The unit of analysis is the repository-month; individual PR-level iteration between agent and reviewer is aggregated away."
+        },
+        {
+          "theme": "idiomatic",
+          "gap_description": "Code style, idiomatic quality, and language-specific best-practice adherence are not measured beyond SonarQube complexity and duplication metrics.",
+          "evidence": "Outcomes are limited to static-analysis warnings, cognitive complexity, duplication density, and comment density; no idiomatic or stylistic quality dimension is included."
+        }
+      ]
+    }
+  },
+  {
+    "id": "P02",
+    "primary_outcome": "Integration outcomes and structured catalog of failure causes for fix-related PRs",
+    "binary_categories": "Merged / Closed without merging / Open (three-way)",
+    "continuous_metrics": "Time-to-merge in hours (log scale), reported per agent",
+    "granularity": "PR-level",
+    "validation": "Y",
+    "irr": "Cohen's kappa = 0.82",
+    "rqs": "1, 2",
+    "data_source_overlap": {
+      "dataset": "AIDev-POP",
+      "dataset_reasoning": "[Section 2.1: 'We use the AIDEV-POP dataset [8] released in November 2025, a large-scale collection of AI-authored PRs mined from GitHub repositories. The dataset contains 33,596 PRs, of which 8,106 are classified as fix-related']",
+      "shares_with": [
+        "P05",
+        "P18",
+        "P21"
+      ],
+      "shares_with_reasoning": "[AIDev-POP is the 33,596-PR popular-repository subset of AIDev; known users among the 25-paper corpus are P02, P05, P18, P21 per the review metadata]",
+      "independent_subset": "Focus on 8,106 fix-related PRs from AIDev-POP; 2,113 unmerged cases identified; 326 sampled for manual annotation [Section 2.1, 2.3]"
+    },
+    "ai_attribution_method": "Inherits AIDev-POP bot-account attribution for five agents: OpenAI Codex (4,338), GitHub Copilot (1,993), Devin (1,249), Cursor (411), Claude Code (115) [Section 2.1]. No independent attribution; relies entirely on the upstream AIDev/AIDev-POP labeling of service accounts.",
+    "rq2": {
+      "rq2_primary": true,
+      "dataset_size_rq2": "2,113 unmerged PRs identified; 326 randomly sampled for qualitative taxonomy (95% CI, 5% margin of error) [Section 2.3]",
+      "rejection_sample_size": "326 closed-but-unmerged fix-related PRs; calibration set of 20 excluded from final sample [Section 2.3]",
+      "failure_taxonomy": {
+        "exists": true,
+        "hierarchy_levels": "1 flat level; 12 causes grouped post-hoc into 3 meta-categories: technical, process-related, priority-related [Section 3.2 / Section 4]",
+        "total_categories": 12,
+        "categories": [
+          {
+            "name": "Resolved by Another Pull Request (RAPR)",
+            "percentage": 22.1,
+            "count": 72,
+            "reasoning": "[Figure 2; Section 3.2 'R1']",
+            "failure_stage": "Closed_Without_Engagement",
+            "failure_stage_reasoning": "[Section 3.2 R1: 'the reported issue was resolved by a different PR that was merged earlier or in parallel' \u2014 PR is closed because its work became redundant, typically without review engagement on the agentic PR itself]",
+            "agent_variance": "Copilot RAPR=47/148 (31.7%) dominant; Claude RAPR=5/18 (27.8%); Devin=7/50 (14.0%); Codex=8/91 (8.8%); Cursor=5/19 (26.3%) \u2014 Copilot-skewed [Table 2]",
+            "agent_variance_reasoning": "[Table 2 agent-wise distribution; Section 3.2 synthesis: 'GitHub Copilot shows several notable failure profiles, with issues resolved by other PRs as the largest category (47 out of 148, 31.7%)']"
+          },
+          {
+            "name": "Test Case Failures (TCF)",
+            "percentage": 18.1,
+            "count": 59,
+            "reasoning": "[Figure 2; Section 3.2 'R2']",
+            "failure_stage": "Automated/Pre-Review",
+            "failure_stage_reasoning": "[Section 3.2 R2: 'proposed changes failed existing tests or introduced new test failures' \u2014 detected by automated CI before/alongside review]",
+            "agent_variance": "Codex TCF=50/91 (54.9%) dominant; Copilot=6/148 (4.1%); Devin=3/50 (6.0%); Claude=0/18; Cursor=0/19 \u2014 heavily Codex-dominated [Table 2]",
+            "agent_variance_reasoning": "[Table 2; Section 3.2 synthesis: 'For OpenAI Codex, failures are dominated by test case failures (50 out of 91, 54.9%)']"
+          },
+          {
+            "name": "Incorrect or Incomplete Fixes (IIF)",
+            "percentage": 15.3,
+            "count": 50,
+            "reasoning": "[Figure 2; Section 3.2 'R3']",
+            "failure_stage": "Iterative_Review_Loop",
+            "failure_stage_reasoning": "[Section 3.2 R3: 'Reviewers indicated that the changes did not constitute a valid fix or introduced incorrect behavior' \u2014 requires reviewer engagement to flag incorrectness]",
+            "agent_variance": "Copilot IIF=30/148 (20.3%) dominant; Codex=13/91 (14.3%); Cursor=4/19 (21.1%); Claude=0/18; Devin=3/50 (6.0%) [Table 2]",
+            "agent_variance_reasoning": "[Table 2]"
+          },
+          {
+            "name": "Closed Due to Inactivity (CDI)",
+            "percentage": 9.2,
+            "count": 30,
+            "reasoning": "[Figure 2; Section 3.2 'R9']",
+            "failure_stage": "Closed_Without_Engagement",
+            "failure_stage_reasoning": "[Section 3.2 R9: 'automatically closed due to prolonged inactivity... no further updates within the project-defined time window and were closed by repository automation']",
+            "agent_variance": "Devin CDI=27/50 (54.0%) dominant; Copilot=1/148 (<1%); Codex=0/91; Claude=1/18; Cursor=1/19 \u2014 Devin-dominated [Table 2]",
+            "agent_variance_reasoning": "[Table 2; Section 3.2 synthesis: 'Devin is primarily affected by inactivity-related closures (27 out of 50, 54.9%), reflecting challenges sustaining engagement during longer review cycles']"
+          },
+          {
+            "name": "Low Priority or Obsolete Issue (LPO)",
+            "percentage": 8.0,
+            "count": 26,
+            "reasoning": "[Figure 2; Section 3.2 'R7']",
+            "failure_stage": "Initial_Triage",
+            "failure_stage_reasoning": "[Section 3.2 R7: 'reported issues were deprioritized or rendered obsolete by subsequent changes' \u2014 typically surfaces during maintainer triage rather than deep iterative review]",
+            "agent_variance": "Claude LPO=4/18 (22.2%); Copilot=8/148 (5.4%); Codex=4/91 (4.4%); Devin=0/50; Cursor=0/19 \u2014 Claude-skewed but small-n [Table 2]",
+            "agent_variance_reasoning": "[Table 2]"
+          },
+          {
+            "name": "Incomplete Review Process (IRP)",
+            "percentage": 5.5,
+            "count": 18,
+            "reasoning": "[Figure 2; Section 3.2 'R8' \u2014 partial review that did not reach conclusion; distinct from NRC]",
+            "failure_stage": "Iterative_Review_Loop",
+            "failure_stage_reasoning": "[Section 3.2 R8: 'experienced partial review activity that did not reach a conclusion. Reviewers provided initial feedback, but the review process was not completed' \u2014 occurs after review has started but before resolution]",
+            "agent_variance": "Copilot IRP=18/148 (12.2%) dominant; other agents 0 [Table 2]",
+            "agent_variance_reasoning": "[Table 2 shows Copilot as the only agent with substantial IRP]"
+          },
+          {
+            "name": "Fix Rejected by Maintainers (FRM)",
+            "percentage": 4.9,
+            "count": 16,
+            "reasoning": "[Figure 2; Section 3.2 'R4' \u2014 maintainer overrides, no engagement opportunity for agent]",
+            "failure_stage": "Iterative_Review_Loop",
+            "failure_stage_reasoning": "[Section 3.2 R4: 'fixes underwent review and revision but were ultimately rejected by maintainers. Although AI agents addressed the reviewer feedback, maintainers explicitly decided not to accept the final solutions' \u2014 occurs after iterative review]",
+            "agent_variance": "Codex FRM=13/91 (14.3%) dominant; Copilot=1/148 (0.7%); Claude=0/18; Cursor=0/19; Devin=0/50 [Table 2]",
+            "agent_variance_reasoning": "[Table 2]"
+          },
+          {
+            "name": "No Review Conducted (NRC)",
+            "percentage": 4.6,
+            "count": 15,
+            "reasoning": "[Figure 2; Section 3.2 'R11' \u2014 no reviewer engagement before closure]",
+            "failure_stage": "Closed_Without_Engagement",
+            "failure_stage_reasoning": "[Section 3.2 R11: 'closed without any reviewer activity, even though AI agents explicitly requested review']",
+            "agent_variance": "Codex NRC=4/91 (4.4%); Copilot=7/148 (4.7%); Claude=1/18 (5.6%); Cursor=1/19 (5.3%); Devin=2/50 (4.0%) \u2014 fairly uniform ~4-5% per agent [Table 2]",
+            "agent_variance_reasoning": "[Table 2 shows similar rates across agents]"
+          },
+          {
+            "name": "Closed Without Explicit Rationale (CWR)",
+            "percentage": 4.0,
+            "count": 13,
+            "reasoning": "[Figure 2; Section 3.2 'R10']",
+            "failure_stage": "Closed_Without_Engagement",
+            "failure_stage_reasoning": "[Section 3.2 R10: 'closed without any comments or explanation, leaving the closure rationale unclear']",
+            "agent_variance": "Codex CWR=4/91 (4.4%); Claude=3/18 (16.7%); Copilot=1/148 (0.7%); Cursor=1/19 (5.3%); Devin=1/50 (2.0%) [Table 2]",
+            "agent_variance_reasoning": "[Table 2]"
+          },
+          {
+            "name": "Deployment Failures (DF)",
+            "percentage": 3.1,
+            "count": 10,
+            "reasoning": "[Figure 2; Section 3.2 'R5']",
+            "failure_stage": "Automated/Pre-Review",
+            "failure_stage_reasoning": "[Section 3.2 R5: 'closed due to deployment or runtime failures encountered during integration or release' \u2014 detected by automated deployment pipelines]",
+            "agent_variance": "Codex DF=5/91 (5.5%); Cursor=2/19 (10.5%); Devin=3/50 (6.0%); Claude=0/18; Copilot=0/148 [Table 2]",
+            "agent_variance_reasoning": "[Table 2]"
+          },
+          {
+            "name": "Other Reasons (OTH)",
+            "percentage": 3.1,
+            "count": 10,
+            "reasoning": "[Figure 2; Section 3.2 'R12']",
+            "failure_stage": "Closed_Without_Engagement",
+            "failure_stage_reasoning": "[Section 3.2 R12: miscellaneous closures \u2014 repository archival, infrastructure issues, unexpected agent errors, closure to submit a cleaner PR; grouped as non-engagement]",
+            "agent_variance": "Codex OTH=3/91 (3.3%); Claude=1/18 (5.6%); Copilot=5/148 (3.4%); Cursor=1/19 (5.3%); Devin=0/50 [Table 2]",
+            "agent_variance_reasoning": "[Table 2]"
+          },
+          {
+            "name": "Build Failures (BF)",
+            "percentage": 2.1,
+            "count": 7,
+            "reasoning": "[Figure 2; Section 3.2 'R6']",
+            "failure_stage": "Automated/Pre-Review",
+            "failure_stage_reasoning": "[Section 3.2 R6: 'changes triggered build failures, typically reflected by failing CI checks' \u2014 automated CI detection]",
+            "agent_variance": "Codex BF=4/91 (4.4%); Copilot=1/148 (0.7%); Cursor=1/19 (5.3%); Devin=1/50 (2.0%); Claude=1/18 (5.6%) [Table 2]",
+            "agent_variance_reasoning": "[Table 2]"
+          }
+        ]
+      },
+      "agent_wise_breakdown": {
+        "dataset": "8,106 fix-related PRs from 5 agents; overall merge rate 65.0% [Section 2.1, Table 1]",
+        "findings": [
+          "OpenAI Codex dominated by Test Case Failures (50/91, 54.9%) [Table 2]",
+          "Devin dominated by Closed Due to Inactivity (27/50, 54.9%) [Table 2]",
+          "GitHub Copilot dominated by Resolved by Another PR (47/148, 31.7%) [Table 2]"
+        ]
+      },
+      "rejection_factors_quantitative": [
+        {
+          "factor": "Inter-rater reliability",
+          "operationalization": "Cohen's kappa between two independent annotators on 326 PRs",
+          "statistical_method": "Cohen's kappa",
+          "effect_direction": "N/A \u2014 reliability metric",
+          "effect_size_or_statistic": "kappa = 0.82",
+          "reasoning": "[Section 2.3: 'obtaining a value of 0.82, indicating substantial inter-rater agreement']",
+          "factor_category": "Process/Workflow",
+          "factor_category_reasoning": "[Not a predictor of rejection per se; it is a methodological/process reliability check for the annotation workflow \u2014 classified under Process/Workflow as the most fitting bucket]",
+          "agent_variance": "Not reported separately by agent",
+          "agent_variance_reasoning": "[Section 2.3 reports a single pooled kappa across the 326 PRs; no per-agent kappa is provided]",
+          "controls_used": [],
+          "controls_reasoning": "[Inter-rater reliability is a descriptive metric with no regression model; no controls apply]",
+          "population_filter": "326 manually annotated closed-but-unmerged fix-related PRs (the random sample; calibration set of 20 excluded) [Section 2.3]",
+          "population_filter_reasoning": "[Section 2.3: 'we randomly sample 326 PRs... The calibration PRs are excluded from the final sample']",
+          "counterfactual_baseline": "no-baseline/descriptive",
+          "counterfactual_baseline_reasoning": "[Kappa is a pairwise annotator agreement metric; no comparison across groups]",
+          "evidence_strength": "descriptive",
+          "evidence_strength_reasoning": "[Reliability statistic; no inferential claim about factors causing rejection]"
+        }
+      ]
+    },
+    "rq3_advanced_effort": {
+      "effort_proxies_reported": {
+        "proxy_list": "time-to-merge (hours, log scale), merge rate per agent",
+        "primary_proxy_family": "Time",
+        "comparison_scope": "CA (Cross-Agent)",
+        "direct_quote": "we analyze time-to-merge to characterize integration latency. Specifically, we compute time-to-merge as the difference (in hours) between the PR creation (created_at) and closing timestamp (closed_at) recorded by GitHub."
+      },
+      "effort_timeline": {
+        "pre_review_triage_evidence": "22.1% of unmerged PRs (RAPR) were closed because the issue was already resolved by another PR \u2014 representing wasted effort before any review began.",
+        "pre_review_quote": "Such closed but unmerged PRs represent wasted computational effort and increased review overhead for maintainers.",
+        "active_iteration_evidence": "15.3% of unmerged PRs (IIF) required reviewer engagement to identify incorrect/incomplete fixes; 5.5% (IRP) had partial review that never reached a conclusion; 4.9% (FRM) underwent full review-and-revision cycles before final rejection.",
+        "active_iteration_quote": "fixes underwent review and revision but were ultimately rejected by maintainers. Although AI agents addressed the reviewer feedback, maintainers decided not to accept the final solutions.",
+        "post_merge_remediation": null,
+        "post_merge_quote": null
+      },
+      "rework_attribution": {
+        "requires_revision_percentage": null,
+        "agent_authored_revisions_percentage": null,
+        "rework_magnitude": null,
+        "qualitative_notes": "18.1% of unmerged PRs failed due to test case failures; 15.3% due to incorrect/incomplete fixes; 2.1% due to build failures \u2014 totaling ~35.5% with technically-driven rework needs. Study covers only unmerged PRs (26.1% of total), not merged PRs.",
+        "supporting_quote": "test case failures (18.1%) and incorrect or incomplete fixes (15.3%) occur substantially more often than build (2.1%) or deployment failures (3.1%), pointing to limitations in validation readiness rather than basic compilability."
+      },
+      "baseline_comparison": {
+        "agentic_vs_human_direction": "NotReported",
+        "key_delta": null,
+        "supporting_quote": null
+      },
+      "agent_variance": {
+        "cross_agent_effort_reported": true,
+        "fastest_agent": "OpenAI Codex \u2014 tightly concentrated interquartile range and consistently shorter merge times",
+        "slowest_agent": "Copilot and Devin \u2014 broader distributions and heavier upper tails reflecting greater variability in integration latency",
+        "statistical_test": null,
+        "supporting_quote": "OpenAI Codex exhibits consistently shorter merge times with a tightly concentrated interquartile range, whereas Copilot and Devin show broader distributions and heavier upper tails, reflecting greater variability in integration latency."
+      },
+      "cognitive_friction": {
+        "hallucination_tax": null,
+        "hallucination_quote": null,
+        "alien_logic_or_style": null,
+        "trust_deficit": "9.2% of unmerged PRs were closed due to inactivity (CDI) and 4.6% received no review at all (NRC), suggesting reviewers often do not engage with agent PRs.",
+        "trust_deficit_quote": "4.6% (15 PRs) were closed without any reviewer engagement, even though AI agents explicitly requested review. These cases reflect a lack of review participation rather than technical evaluation."
+      },
+      "rubber_stamping_evidence": {
+        "exists": false,
+        "fast_merge_metrics": null,
+        "rapid_deletion_metrics": null,
+        "supporting_quote": null
+      },
+      "effort_prediction_model": {
+        "model_exists": false,
+        "model_type": null,
+        "top_features": null,
+        "performance_metric": null,
+        "supporting_quote": null
+      },
+      "automation_and_governance_mitigation": {
+        "ci_cd_reliance": "18.1% of unmerged PRs failed due to test case failures and 2.1% due to build failures (CI-detected), indicating CI pipelines are a primary automated quality gate for fix-related agentic PRs.",
+        "auto_merge_policies": null,
+        "access_control": null,
+        "supporting_quote": "proposed changes failed existing tests or introduced new test failures. Reviewers explicitly mentioned failing tests as the primary reason for non-integration."
+      }
+    },
+    "rq4_advanced_success_factors": {
+      "aggregate_success_metrics": {
+        "overall_acceptance_rate": 65.0,
+        "fast_merge_definition": null,
+        "evidence_basis": "Descriptive counts: 5,267 merged out of 8,106 fix-related PRs across five agents. Merge rate reported as 65.0% overall (Table 1).",
+        "supporting_quote": "Overall, a majority of fix-related PRs are successfully merged (65.0%), indicating that AI agents can frequently produce acceptable fixes in real-world projects."
+      },
+      "human_baseline_comparison": {
+        "human_acceptance_rate": null,
+        "agentic_vs_human_direction": "NotReported",
+        "key_delta": null,
+        "supporting_quote": null
+      },
+      "agent_specific_success": {
+        "highest_performing_agent": "OpenAI Codex: 81.6% merge rate (3,539 of 4,338 fix-related PRs merged)",
+        "lowest_performing_agent": "GitHub Copilot: 42.4% merge rate (845 of 1,993 fix-related PRs merged); Devin also low at 42.9%",
+        "evidence_type": "Descriptive",
+        "paradigm_explanation": "For Codex, failures are dominated by test case failures (54.9%) rather than process or prioritisation issues, suggesting its higher merge rate reflects better alignment with project workflows rather than superior correctness per se. Devin's low rate is driven by inactivity-related closures (54.9% of its unmerged PRs), pointing to sustained-engagement limitations. Copilot's low rate stems from redundancy (31.7% resolved by another PR) and incorrect/incomplete fixes (20.3%).",
+        "supporting_quote": "OpenAI Codex exhibits a notably high merge rate (81.6%), whereas GitHub Copilot and Devin show much lower merge rates (42.4% and 42.9%, respectively) and a higher prevalence of closed-but-unmerged PRs."
+      },
+      "domain_and_task_amenability": {
+        "highly_amenable_tasks": null,
+        "low_amenability_tasks": null,
+        "task_complexity_notes": "Study is restricted to fix-related PRs only; no cross-task-type merge rate comparison is reported.",
+        "supporting_quote": null
+      },
+      "pr_artifact_characteristics": {
+        "size_and_scope": null,
+        "deletion_aversion": null,
+        "code_complexity_impact": null,
+        "test_presence_impact": "Test case failures account for 18.1% of unmerged PRs \u2014 the second most frequent failure cause \u2014 indicating that PRs that fail tests are strongly associated with non-merge.",
+        "supporting_quote": "test case failures (18.1%) and incorrect or incomplete fixes (15.3%) occur substantially more often than build (2.1%) or deployment failures (3.1%), pointing to limitations in validation readiness rather than basic compilability."
+      },
+      "context_and_prompt_signals": {
+        "issue_linkage_effect": null,
+        "plan_presence_effect": null,
+        "description_quality": null,
+        "supporting_quote": null
+      },
+      "governance_and_triage": {
+        "repo_maturity_factors": null,
+        "ci_cd_gating": "18.1% of unmerged PRs failed CI tests and 2.1% failed builds; 3.1% failed deployment \u2014 totalling ~23% of unmerged PRs attributable to automated pipeline gating.",
+        "self_merge_bias": null,
+        "supporting_quote": "proposed changes failed existing tests or introduced new test failures. Reviewers explicitly mentioned failing tests as the primary reason for non-integration."
+      },
+      "trust_vs_triviality": {
+        "rubber_stamping_risk": null,
+        "trivial_code_bias": null,
+        "supporting_quote": null
+      },
+      "post_merge_quality": {
+        "technical_debt_introduced": null,
+        "symbol_or_code_survival": null,
+        "revision_required_post_merge": null,
+        "supporting_quote": null
+      },
+      "temporal_evolution": {
+        "improving_agents": null,
+        "plateauing_agents": null,
+        "longitudinal_notes": null,
+        "supporting_quote": null
+      }
+    },
+    "rq5_gaps": {
+      "acknowledged_limitations": [
+        {
+          "theme": "other",
+          "limitation_text": "The study focuses exclusively on fix-related PRs and does not cover other PR types such as feature additions, refactoring, or documentation.",
+          "supporting_quote": "We focus exclusively on fix-related PRs because they directly address defects or incorrect behavior and consequently undergo more rigorous review, testing, and validation processes."
+        },
+        {
+          "theme": "granularity",
+          "limitation_text": "The dataset is sourced solely from AIDEV-POP, and findings may not generalize to repositories not represented in that dataset.",
+          "supporting_quote": "We use the AIDEV-POP dataset [8] released in November 2025, a large-scale collection of AI-authored PRs mined from GitHub repositories."
+        },
+        {
+          "theme": "selfcorrect",
+          "limitation_text": "The study observes that agents sometimes make multiple automated commits in response to reviewer feedback without successfully resolving the issue, but does not systematically quantify self-correction loop effectiveness.",
+          "supporting_quote": "Despite multiple automated commits in response to reviewer feedback, the PR repeatedly failed CI tests, did not satisfy reviewer expectations, and was ultimately closed without merging by a maintainer."
+        }
+      ],
+      "future_work_stated": [
+        {
+          "theme": "selfcorrect",
+          "future_work_text": "Future work will investigate test- and context-aware agent designs that better support automated validation and review interactions.",
+          "supporting_quote": "As future work, we plan to investigate test- and context-aware agent designs that better support automated validation, review interactions, and alignment with project-specific expectations."
+        },
+        {
+          "theme": "longitudinal",
+          "future_work_text": "Future work will examine maintainer\u2013agent interactions over extended review cycles.",
+          "supporting_quote": "and to examine maintainer\u2013agent interactions over extended review cycles."
+        }
+      ],
+      "validity_threats": {
+        "internal": "Manual qualitative coding of 326 PRs by two annotators achieved Cohen's kappa of 0.82; a calibration phase of 20 PRs was used to establish shared criteria, and all disagreements were resolved by discussion, reducing but not eliminating subjectivity in category assignment.",
+        "external": "Results are drawn from the AIDEV-POP dataset of GitHub open-source repositories; findings may not generalize to proprietary codebases or projects using agents not present in the dataset. Only five agents are represented, and Claude Code has very few PRs (115 total, 18 in the unmerged sample).",
+        "construct": "The study classifies PRs as fix-related based on dataset labels; mislabeled PRs could affect the category distribution. Time-to-merge is computed from GitHub timestamps which may not reflect actual review effort.",
+        "conclusion": "The sample of 326 unmerged PRs provides 95% confidence with a 5% margin of error; however, agent-level subsamples (e.g., Claude Code: 18 PRs) are too small for reliable agent-specific conclusions."
+      },
+      "dataset_limitations": "Uses AIDEV-POP dataset (released November 2025) covering 8,106 fix-related PRs from five agents on GitHub public repositories; dataset is highly imbalanced (OpenAI Codex: 4,338; Claude Code: 115); restricted to fix-type PRs only.",
+      "generalizability_scope": "Open-source GitHub repositories covered by AIDEV-POP; five agents (OpenAI Codex, GitHub Copilot, Devin, Cursor, Claude Code); fix-related PRs only; findings most robust for Codex and Copilot due to sample size.",
+      "replication_package": true,
+      "agent_coverage_gaps": [],
+      "methodological_monoculture": "The study relies entirely on the AIDEV-POP dataset without independent data collection, following the same GitHub open-source mining paradigm as concurrent work; no proprietary or enterprise data sources are introduced.",
+      "socio_technical_blindspots": "The study does not measure reviewer fatigue, maintainer workload, or organizational trust in AI agents; it also does not examine how social dynamics such as contributor reputation or community norms influence rejection decisions beyond the labeled failure categories.",
+      "inferred_gaps": [
+        {
+          "theme": "cognitive",
+          "gap_description": "Reviewer cognitive load and fatigue from processing high volumes of AI-generated fix PRs are unmeasured.",
+          "evidence": "The study finds that 9.2% of PRs close due to inactivity and 5.5% due to incomplete review, suggesting reviewer disengagement, but does not measure the psychological or workload causes."
+        },
+        {
+          "theme": "runtime",
+          "gap_description": "Post-merge runtime effects and production defect rates introduced by merged fix PRs are not assessed.",
+          "evidence": "The study's scope ends at merge/non-merge outcomes; whether merged AI fixes actually resolve bugs correctly in production is outside its methodology."
+        },
+        {
+          "theme": "architectural",
+          "gap_description": "The impact of AI-generated fixes on overall system architecture and long-term design coherence is not examined.",
+          "evidence": "Analysis is limited to PR-level acceptance outcomes and a 12-category failure taxonomy; no architectural or system-level quality dimension is included."
+        },
+        {
+          "theme": "trust",
+          "gap_description": "Developer trust calibration toward different agents over time is not measured.",
+          "evidence": "Merge rates vary substantially by agent (42.4% for Copilot vs. 81.6% for Codex) but the study does not investigate whether this reflects evolving trust, prior experience, or tool-specific reputation."
+        }
+      ]
+    }
+  },
+  {
+    "id": "P03",
+    "primary_outcome": "Characteristics of auto-merged agentic PRs vs. those merged after human interaction",
+    "binary_categories": "Auto-merged / Merged with human interaction",
+    "continuous_metrics": "Lines changed, files changed, additions, deletions; stars, forks, health score; CI check runs (Md Check Runs); auto-merge rates by task type and agent",
+    "granularity": "Repo-level and PR-level (mixed)",
+    "validation": "N",
+    "rqs": "1, 3, 4",
+    "notes": "Section 2: 'We analyze the distribution of PR properties across three categories: AI-generated auto-merged PRs, AI-generated PRs with interaction, and human-authored PRs.' Figure 2a labels the contrast 'Auto-merged' vs. 'Merged'. Primary PR-level metrics are code size (lines changed, files changed, additions, deletions) \u2014 Md Lines Changed, Md Files Changed, Md Additions, Md Deletions in Table 1.",
+    "data_source_overlap": {
+      "dataset": "AIDev",
+      "dataset_reasoning": "[Section 2: 'To ground our analysis, we use AIDev [17], a dataset with approximately 33,000 PRs from 2,800 popular repositories (>=100 stars)'; this size matches the AIDev-POP subset but the paper cites and names it as AIDev]",
+      "shares_with": [
+        "P01",
+        "P05",
+        "P06",
+        "P09",
+        "P10",
+        "P11",
+        "P13",
+        "P14",
+        "P16",
+        "P20",
+        "P23"
+      ],
+      "shares_with_reasoning": "[P03 uses AIDev (via its popular-repos subset); listed papers are the AIDev users in the 25-paper corpus per review metadata main.txt]",
+      "independent_subset": "Extends AIDev by collecting CI jobs, repository health metrics, and adding human-authored PRs with comments, file-level changes, PR interactions; filters out repos dominating the dataset (mochilang/mochi, MontrealAI/AGI-Alpha-Agent-v0 = 37.2% of PRs) and repos with <5 merged PRs (<75th percentile) [Section 2]"
+    },
+    "ai_attribution_method": "Inherits AIDev labeling of five agents: Claude Code, Codex, Copilot, Cursor, Devin [Section 2]. Dependabot PRs are excluded by the Auto-Merge definition ('without comments from anyone other than the author or bots (e.g., Dependabot)').",
+    "rq3_advanced_effort": {
+      "effort_proxies_reported": {
+        "proxy_list": "auto-merge rate per repository, lines changed, files changed, additions, deletions, CI check runs (Md Check Runs), repository stars, forks, health score",
+        "primary_proxy_family": "Inverse (effort bypassed)",
+        "comparison_scope": "AvH (Agentic vs Human)",
+        "direct_quote": "We define Auto-Merge as merging a PR without reviews or review comments, and without comments from anyone other than the author or bots (e.g., Dependabot)."
+      },
+      "effort_timeline": {
+        "pre_review_triage_evidence": "Auto-merge entirely bypasses the review phase. Bimodal distribution: repositories either auto-merge all agentic PRs (0 review effort) or none (full review effort), with little middle ground.",
+        "pre_review_quote": "Auto-merge resembles a bimodal distribution: repositories either use auto-merge or avoid it, leaving little middle ground.",
+        "active_iteration_evidence": "For non-auto-merged PRs, repositories with higher CI check counts (Md Check Runs = 10 vs. 4) impose more automated validation gates, representing pre-merge active-iteration effort.",
+        "active_iteration_quote": "More mature repositories with more CI checks and agent-guiding files have less auto-merge rates with regards to smaller, less formal environments, where requirements are looser.",
+        "post_merge_remediation": null,
+        "post_merge_quote": null
+      },
+      "rework_attribution": {
+        "requires_revision_percentage": null,
+        "agent_authored_revisions_percentage": null,
+        "rework_magnitude": null,
+        "qualitative_notes": "Auto-merged PRs are significantly smaller in total lines changed and files changed (p=7.76e-11 and p=4.03e-10), suggesting they introduce less rework surface. Maintainers show extra caution about agentic PRs with deletions, implying higher perceived rework risk from code-removing changes.",
+        "supporting_quote": "agentic PRs with deletions are less auto-merged when compared to human PRs with deletions. This suggests that users are more cautious of agents removing existing code."
+      },
+      "baseline_comparison": {
+        "agentic_vs_human_direction": "Higher",
+        "key_delta": "For all task types, repositories with 100% auto-merge rate by agents are significantly higher than human counterparts (p < 0.001 for all task types). Human auto-merged PRs have more total lines changed (p=1.01e-03) and more deletions (p=7.78e-14) than agentic auto-merged PRs.",
+        "supporting_quote": "for all tasks, repositories with 100% auto-merge rate by agents are significantly higher when compared to their human counterpart, all of them with statistical significance. This suggests that repository maintainers trust AI-produced code sufficiently for its auto-merge rate to be superior to that of humans across all task types."
+      },
+      "agent_variance": {
+        "cross_agent_effort_reported": true,
+        "fastest_agent": "OpenAI Codex \u2014 only agent with statistically significantly higher auto-merge rate than humans (p<0.001); 46% of repositories have 0% auto-merge vs. 69% for Copilot",
+        "slowest_agent": "Copilot \u2014 69% of repositories have 0% auto-merge rate; no significant difference from human PRs",
+        "statistical_test": "Mann-Whitney U Test with Bonferroni correction for cross-group comparisons",
+        "supporting_quote": "OpenAI Codex is the only agent whose auto-merge rates differ significantly from human PRs in the same repositories (p < 0.001)."
+      },
+      "cognitive_friction": {
+        "hallucination_tax": null,
+        "hallucination_quote": null,
+        "alien_logic_or_style": null,
+        "trust_deficit": "Maintainers show caution toward agentic PRs that delete existing code, auto-merging deletion PRs less often than human deletion PRs. Devin still requires more reviews despite being an autonomous agent.",
+        "trust_deficit_quote": "Devin, which is marketed as a 'junior engineer', still requires more reviews."
+      },
+      "rubber_stamping_evidence": {
+        "exists": true,
+        "fast_merge_metrics": "Auto-merge rates: Tests/CI achieve 100% auto-merge in over half of repositories; Codex achieves the highest per-agent auto-merge rates. Repositories with median 440 stars auto-merge vs. 983 stars for non-auto-merge repos.",
+        "rapid_deletion_metrics": null,
+        "supporting_quote": "Tests and CI achieve 100% auto-merge rates in over half of repositories, with Build close behind at 49%."
+      },
+      "effort_prediction_model": {
+        "model_exists": false,
+        "model_type": null,
+        "top_features": null,
+        "performance_metric": null,
+        "supporting_quote": null
+      },
+      "automation_and_governance_mitigation": {
+        "ci_cd_reliance": "Repositories with no auto-merge have median Md Check Runs = 10 vs. 4 for auto-merge repos (p=1.55e-13), indicating CI pipeline depth is a key governor of whether human review effort is bypassed.",
+        "auto_merge_policies": "Auto-merge is the central study topic; bimodal adoption means repositories either fully commit to auto-merge policies or reject them entirely. The GitHub auto-merge feature is the primary mechanism studied.",
+        "access_control": null,
+        "supporting_quote": "trusting automated changes requires safeguards to increase the likelihood of acceptance: adherence to best practices in the pull request (e.g., good descriptions, linting) and in the repository ecosystem (e.g., tests, CI)."
+      }
+    },
+    "rq4_advanced_success_factors": {
+      "aggregate_success_metrics": {
+        "overall_acceptance_rate": null,
+        "fast_merge_definition": "Merging a PR without reviews or review comments, and without comments from anyone other than the author or bots (e.g., Dependabot). This is the paper's definition of 'Auto-Merge'.",
+        "evidence_basis": "Descriptive per-repository auto-merge rates compared across agents and task types using Mann-Whitney U tests with Bonferroni correction.",
+        "supporting_quote": "We define Auto-Merge as merging a PR without reviews or review comments, and without comments from anyone other than the author or bots (e.g., Dependabot)."
+      },
+      "human_baseline_comparison": {
+        "human_acceptance_rate": null,
+        "agentic_vs_human_direction": "Higher",
+        "key_delta": "Agentic PRs achieve significantly higher 100% auto-merge rates across all task types compared to human PRs (p < 0.001 for all). Human auto-merged PRs have more total lines changed (p=1.01e-03) and more deletions (p=7.78e-14) than agentic auto-merged PRs.",
+        "supporting_quote": "for all tasks, repositories with 100% auto-merge rate by agents are significantly higher when compared to their human counterpart, all of them with statistical significance. This suggests that repository maintainers trust AI-produced code sufficiently for its auto-merge rate to be superior to that of humans across all task types."
+      },
+      "agent_specific_success": {
+        "highest_performing_agent": "OpenAI Codex: only agent with statistically significantly higher auto-merge rate than humans (p < 0.001); 46% of its repositories have 0% auto-merge (vs. 69% for Copilot). Claude Code also exhibits high rates (50% of repos with >= 50% auto-merge) but has limited sample size (n=12).",
+        "lowest_performing_agent": "Copilot: 69% of repositories have 0% auto-merge rate; no significant difference from human auto-merge patterns.",
+        "evidence_type": "MannWhitney",
+        "paradigm_explanation": "The paper explains that autonomous agents (Codex, Claude Code) operating independently achieve higher auto-merge rates than assistant-style tools (Copilot, Cursor) that improve the developer's workflow. Devin, marketed as a 'junior engineer', still requires more reviews despite being autonomous.",
+        "supporting_quote": "AI assistants and editors such as Copilot and Cursor are designed to improve the developer's workflow, while AI agents such as OpenAI Codex and Claude Code operate more independently."
+      },
+      "domain_and_task_amenability": {
+        "highly_amenable_tasks": "Tests and CI: achieve 100% auto-merge in over half of repositories. Build tasks also high at 49%. These are lower-risk, developer-facing tasks.",
+        "low_amenability_tasks": "Feature implementations (feat): 100% auto-merge in only 29% of repositories \u2014 the lowest among task types. Customer-facing features carry higher stakes.",
+        "task_complexity_notes": "Auto-merge rates are significantly higher for agentic PRs vs. human PRs across all 8 task types (p < 0.001). Risk level of task type (developer-facing vs. customer-facing) is the proposed explanatory dimension.",
+        "supporting_quote": "Tests and CI achieve 100% auto-merge rates in over half of repositories, with Build close behind at 49%. In contrast, feature implementations (feat) reach 100% auto-merge in only 29% of repositories as the lowest among task types."
+      },
+      "pr_artifact_characteristics": {
+        "size_and_scope": "Auto-merged PRs are significantly smaller in total lines changed (p=7.76e-11) and files changed (p=4.03e-10) compared to PRs merged with human interaction. Smaller, more focused changes are the key predictor of auto-merge eligibility.",
+        "deletion_aversion": "Agentic PRs with deletions are less auto-merged than human PRs with deletions, indicating maintainer caution toward agents removing existing code. Human auto-merged PRs have significantly more deletions than agentic ones (p=7.78e-14).",
+        "code_complexity_impact": null,
+        "test_presence_impact": null,
+        "supporting_quote": "agentic PRs with deletions are less auto-merged when compared to human PRs with deletions. This suggests that users are more cautious of agents removing existing code."
+      },
+      "context_and_prompt_signals": {
+        "issue_linkage_effect": null,
+        "plan_presence_effect": null,
+        "description_quality": "Good PR descriptions are cited as a best-practice safeguard that increases the likelihood of auto-merge acceptance, alongside linting and adherence to repository conventions.",
+        "supporting_quote": "trusting automated changes requires safeguards to increase the likelihood of acceptance: adherence to best practices in the pull request (e.g., good descriptions, linting) and in the repository ecosystem (e.g., tests, CI)."
+      },
+      "governance_and_triage": {
+        "repo_maturity_factors": "Repositories with 0% auto-merge are more mature: median Stars=983 vs. 440 (p=5.84e-04), Forks=264 vs. 81 (p=5.89e-10), Health Score=75 vs. 50 (p=9.75e-12). More mature repositories with robust CI require more human oversight.",
+        "ci_cd_gating": "Repositories with no auto-merge have median Md Check Runs=10 vs. 4 for auto-merge repos (p=1.55e-13). CI pipeline depth is a primary determinant of auto-merge eligibility.",
+        "self_merge_bias": null,
+        "supporting_quote": "More mature repositories with more CI checks and agent-guiding files have less auto-merge rates with regards to smaller, less formal environments, where requirements are looser."
+      },
+      "trust_vs_triviality": {
+        "rubber_stamping_risk": "The bimodal auto-merge distribution \u2014 repositories either auto-merge ~100% or ~0% of agentic PRs \u2014 suggests that in permissive repositories, all agentic PRs may be rubber-stamped without review.",
+        "trivial_code_bias": "Auto-merged PRs are significantly smaller and more focused, suggesting that the auto-merge pathway selects for trivial or incremental changes rather than substantive contributions.",
+        "supporting_quote": "Auto-merge resembles a bimodal distribution: repositories either use auto-merge or avoid it, leaving little middle ground."
+      },
+      "post_merge_quality": {
+        "technical_debt_introduced": null,
+        "symbol_or_code_survival": null,
+        "revision_required_post_merge": null,
+        "supporting_quote": null
+      },
+      "temporal_evolution": {
+        "improving_agents": null,
+        "plateauing_agents": null,
+        "longitudinal_notes": "Claude Code has limited adoption time (released late February 2025), resulting in a smaller sample size (n=12 repositories) and limited statistical comparability. No longitudinal trend analysis is performed; the study is cross-sectional.",
+        "supporting_quote": "Claude Code has limited adoption time and a smaller number of observations (n = 12)."
+      }
+    },
+    "rq5_gaps": {
+      "acknowledged_limitations": [
+        {
+          "theme": "other",
+          "limitation_text": "Excluding repositories with fewer than five PRs may introduce survivorship bias by omitting early adopters who later abandoned agent usage.",
+          "supporting_quote": "Excluding repositories with fewer than five PRs may introduce survivorship bias by omitting early adopters who later abandoned agent usage."
+        },
+        {
+          "theme": "trust",
+          "limitation_text": "Repository health metrics reflect file presence rather than content quality, which may not fully capture project maturity.",
+          "supporting_quote": "Furthermore, repository health metrics reflect file presence rather than content quality, which may not fully capture project maturity."
+        },
+        {
+          "theme": "other",
+          "limitation_text": "The auto-merge definition excludes PRs with brief approvals such as 'LGTM', potentially missing a broader range of lightly reviewed merges.",
+          "supporting_quote": "We define auto-merge as PRs merged without external review comments, a strict definition that may exclude PRs with brief approvals (e.g., 'LGTM'). Alternative definitions could yield different characteristics, while potentially capturing a broader range of out-of-scope semi-automated or lightly reviewed merges."
+        },
+        {
+          "theme": "other",
+          "limitation_text": "Two repositories (mochilang/mochi and MontrealAI/AGI-Alpha-Agent-v0) represent 37.2% of PRs, creating potential dataset dominance bias.",
+          "supporting_quote": "To mitigate bias from repositories that dominate the dataset (mochilang/mochi and MontrealAI/AGI-Alpha-Agent-v0 represent 37.2% of PRs), we compute auto-merge rates per repository and treat each repository as a single observation."
+        },
+        {
+          "theme": "other",
+          "limitation_text": "Claude Code has limited adoption time and a smaller number of observations, limiting statistical comparisons for that agent.",
+          "supporting_quote": "Claude Code has limited adoption time and a smaller number of observations (n = 12). The bimodality observed in Section 3.1 may partly reflect the contrast between agents with higher auto-merge rates and those with lower rates across repositories, though sample sizes vary considerably across agents."
+        }
+      ],
+      "future_work_stated": [],
+      "validity_threats": {
+        "internal": "Repositories following similar workflows may introduce correlated patterns even after repository-level aggregation. Survivorship bias from excluding low-PR repositories may skew results toward established agent adopters.",
+        "external": "Findings are based on AIDev, a large but single-source dataset; auto-merge behaviors may vary in proprietary codebases with stricter review policies, or with agents not represented in AIDev. Agent representation is uneven.",
+        "construct": "Auto-merge is defined as merging without external review comments, which may exclude lightly reviewed PRs; alternative definitions could yield different results.",
+        "conclusion": null
+      },
+      "dataset_limitations": "Uses AIDev dataset of approximately 33,000 PRs from 2,800 popular repositories (at least 100 stars); restricted to repositories with at least five merged PRs; only five agents covered; Claude Code severely underrepresented (n=12 repositories after filtering); two repositories dominate 37.2% of raw PRs.",
+      "generalizability_scope": "Open-source GitHub repositories with at least 100 stars covered by AIDev; five agents (Claude Code, Codex, Copilot, Cursor, Devin); findings on auto-merge patterns are most reliable for Codex (n=263) and Devin (n=75); Claude Code findings are exploratory only.",
+      "replication_package": true,
+      "agent_coverage_gaps": [],
+      "methodological_monoculture": "The study relies entirely on the AIDev dataset without independent data collection, following the same GitHub open-source mining paradigm used across the MSR 2026 cluster of papers; no enterprise, proprietary, or non-GitHub data sources are introduced.",
+      "socio_technical_blindspots": "The study does not measure reviewer fatigue, organizational trust dynamics, or how maintainer attitudes toward agents evolve over time; it also does not examine the cognitive burden of deciding whether to auto-merge, nor enterprise governance policies that shape auto-merge decisions.",
+      "inferred_gaps": [
+        {
+          "theme": "cognitive",
+          "gap_description": "Reviewer cognitive load and fatigue from increasing volumes of AI-generated PRs, which motivate the shift to auto-merging, are not measured.",
+          "evidence": "The paper motivates the study by noting that 'the task of analyzing and accepting PRs becomes even more challenging, leading to stale pull requests,' but does not quantify the cognitive burden on reviewers."
+        },
+        {
+          "theme": "runtime",
+          "gap_description": "Post-merge runtime quality and production defect rates of auto-merged PRs are entirely unexamined.",
+          "evidence": "The study characterizes what gets auto-merged (smaller, more focused PRs) but does not track whether auto-merged PRs introduce bugs or regressions after integration."
+        },
+        {
+          "theme": "security",
+          "gap_description": "Security and supply-chain risks introduced by auto-merging agent code without human review are not assessed.",
+          "evidence": "The finding that repositories auto-merge agentic PRs more often than human PRs across all task types, without any security analysis, leaves this risk entirely unmeasured."
+        },
+        {
+          "theme": "longitudinal",
+          "gap_description": "How auto-merge adoption rates and trust in agents evolve over time within a given repository is not studied.",
+          "evidence": "The study provides a cross-sectional snapshot of auto-merge rates; no time-series analysis tracks whether repositories increase or decrease auto-merging as they accumulate experience with agents."
+        }
+      ]
+    }
+  },
+  {
+    "id": "P04",
+    "primary_outcome": "Post-merge code quality issues (frequency, density, severity) in merged agent-generated bug-fix PRs",
+    "binary_categories": "--- (studies only already-merged PRs, no merge/reject classification)",
+    "continuous_metrics": "SonarQube issue counts by type (Bugs, Code Smells, Vulnerabilities, Security Hotspots); issue density per KLOC ('normalized by lines of code modified'); total technical debt in hours (Table 2: 'Total Debt (Hr)'); severity profiles (INFO/MINOR/MAJOR/CRITICAL/BLOCKER, Table 3); top violated rules (S930, S1192, S3776, S1172, Table 4)",
+    "granularity": "PR-level and Commit-level (differential analysis)",
+    "validation": "N",
+    "rqs": "5",
+    "data_source_overlap": {
+      "dataset": "AIDev",
+      "dataset_reasoning": "[Section 2: 'We use the AIDev [10], a large-scale collection of agent-authored PRs mined from GitHub repositories. We start from a curated subset of AIDev that contains 33,596 agentic PRs from 2,807 repositories... we first select the 8,106 fix-type (bug remediation) PRs'; the 33,596-PR size matches AIDev-POP]",
+      "shares_with": [
+        "P01",
+        "P02",
+        "P03",
+        "P05",
+        "P06",
+        "P09",
+        "P10",
+        "P11",
+        "P13",
+        "P14",
+        "P16",
+        "P20",
+        "P21",
+        "P23"
+      ],
+      "shares_with_reasoning": "[P04 uses the 33,596-PR popular-repos subset (effectively AIDev-POP) intersecting with the fix-type slice used by P02 and P05; broader AIDev users listed per the 25-paper corpus]",
+      "independent_subset": "Further restricts to Python repositories: 1,210 merged fix-type PRs from 206 Python repositories (from the 8,106 fix-type starting set) analyzed with SonarQube [Section 2, Table 1]"
+    },
+    "ai_attribution_method": "Inherits AIDev bot-account attribution for five agents: OpenAI Codex (949), GitHub Copilot (106), Devin (100), Cursor (40), Claude Code (15) [Table 1]. No independent attribution mechanism.",
+    "rq3_advanced_effort": {
+      "effort_proxies_reported": {
+        "proxy_list": "SonarQube total technical debt in hours (Total Debt Hr), issue count per PR, issue density per KLOC, SonarQube issue severity distribution",
+        "primary_proxy_family": "Quality",
+        "comparison_scope": "CA (Cross-Agent)",
+        "direct_quote": "we extract Bugs, Code Smells, Vulnerabilities, and Security Hotspots along with duplicate code blocks and the added technical debt (remediation effort) reported by SonarQube."
+      },
+      "effort_timeline": {
+        "pre_review_triage_evidence": null,
+        "pre_review_quote": null,
+        "active_iteration_evidence": null,
+        "active_iteration_quote": null,
+        "post_merge_remediation": "Total technical debt introduced per agent across merged PRs: Claude Code 8.9 hr, Copilot 45.8 hr, Cursor 39.5 hr, Devin 9.9 hr, Codex 41.2 hr. Claude Code has the highest proportion of PRs with issues (53.3%) despite small volume.",
+        "post_merge_quote": "merge success does not reliably reflect post-merge code quality, highlighting the need for systematic quality checks for agent-generated bug-fix PRs."
+      },
+      "rework_attribution": {
+        "requires_revision_percentage": 24.0,
+        "agent_authored_revisions_percentage": null,
+        "rework_magnitude": "Cursor: mean 8.3 issues/PR, max 233 issues; Claude: 53.3% of PRs introduce at least one issue; Copilot: 45.8 total debt hours across 106 PRs",
+        "qualitative_notes": "24% of all 1,210 merged PRs introduced at least one SonarQube issue (derived: 187 PRs with issues / 1,210 total). Cursor is a partial exception with higher median issue density even after normalizing by code churn.",
+        "supporting_quote": "Cursor remains a partial exception, exhibiting a higher median issue density even after normalization, indicating that its fix PRs tend to introduce more issues per unit of code change."
+      },
+      "baseline_comparison": {
+        "agentic_vs_human_direction": "NotReported",
+        "key_delta": null,
+        "supporting_quote": "Our study lacks a matched human baseline and focuses on static post-merge quality signals, excluding downstream runtime and maintenance effects."
+      },
+      "agent_variance": {
+        "cross_agent_effort_reported": true,
+        "fastest_agent": "Devin \u2014 lowest total debt (9.9 hr across 100 PRs) and lowest mean issues per PR (1.0), though Codex has lowest per-PR mean (0.5) with larger volume",
+        "slowest_agent": "Cursor \u2014 highest mean issues per PR (8.3), highest std dev (38.2), max 233 issues in a single PR, and higher median issue density after normalization",
+        "statistical_test": "Kruskal-Wallis test on issue density across agents (no statistically significant differences found except Cursor partial exception)",
+        "supporting_quote": "a Kruskal\u2013Wallis test indicates no statistically significant differences. This suggests that the apparent disparity in cumulative issue counts is driven by larger code changes rather than systematically poorer code quality."
+      },
+      "cognitive_friction": {
+        "hallucination_tax": null,
+        "hallucination_quote": null,
+        "alien_logic_or_style": "Frequent violations of python:S3776 (cognitive complexity) and python:S1192 (duplicated string literals) indicate agent code introduces structural complexity that burdens future maintainers.",
+        "trust_deficit": "Merge success is flagged as a false quality signal, implying reviewers may be approving code that requires post-merge remediation effort they did not anticipate.",
+        "trust_deficit_quote": "faster merge outcomes and higher acceptance rates do not consistently align with post-merge code quality."
+      },
+      "rubber_stamping_evidence": {
+        "exists": true,
+        "fast_merge_metrics": "All 1,210 PRs studied were merged; 53.3% of Claude PRs introduced quality issues despite merging. The study's core finding is that merge success is an unreliable quality signal.",
+        "rapid_deletion_metrics": null,
+        "supporting_quote": "merge success does not reliably reflect post-merge code quality, highlighting the need for systematic quality checks for agent-generated bug-fix PRs."
+      },
+      "effort_prediction_model": {
+        "model_exists": false,
+        "model_type": null,
+        "top_features": null,
+        "performance_metric": null,
+        "supporting_quote": null
+      },
+      "automation_and_governance_mitigation": {
+        "ci_cd_reliance": "Reviews of agentic bug-fix PRs should require full CI execution before merging, as current CI passes do not prevent post-merge code quality issues.",
+        "auto_merge_policies": null,
+        "access_control": null,
+        "supporting_quote": "reviews of agentic bug-fix PRs should prioritize correctness checks and require full CI execution before merging."
+      }
+    },
+    "rq4_advanced_success_factors": {
+      "aggregate_success_metrics": {
+        "overall_acceptance_rate": null,
+        "fast_merge_definition": null,
+        "evidence_basis": "All 1,210 PRs in the study were already merged; this paper studies post-merge quality, not merge/reject outcomes. There is no acceptance rate analysis.",
+        "supporting_quote": "merge success does not reliably reflect post-merge code quality, highlighting the need for systematic quality checks for agent-generated bug-fix PRs."
+      },
+      "human_baseline_comparison": {
+        "human_acceptance_rate": null,
+        "agentic_vs_human_direction": "NotReported",
+        "key_delta": null,
+        "supporting_quote": "Our study lacks a matched human baseline and focuses on static post-merge quality signals, excluding downstream runtime and maintenance effects."
+      },
+      "agent_specific_success": {
+        "highest_performing_agent": null,
+        "lowest_performing_agent": null,
+        "evidence_type": "Descriptive",
+        "paradigm_explanation": null,
+        "supporting_quote": null
+      },
+      "domain_and_task_amenability": {
+        "highly_amenable_tasks": null,
+        "low_amenability_tasks": null,
+        "task_complexity_notes": "Study is restricted to bug-fix (fix-type) PRs in Python repositories only. No cross-task-type comparison is performed.",
+        "supporting_quote": null
+      },
+      "pr_artifact_characteristics": {
+        "size_and_scope": "Issue density is normalised per KLOC (thousand lines of code) to control for PR size. Median issue density is broadly similar across most agents after normalisation, indicating larger PRs \u2014 not lower quality \u2014 drive higher raw issue counts.",
+        "deletion_aversion": null,
+        "code_complexity_impact": "python:S3776 (cognitive complexity of functions should not be too high) is the second most violated code smell rule (157 violations total), indicating agent code systematically introduces high cognitive complexity.",
+        "test_presence_impact": null,
+        "supporting_quote": "the apparent disparity in cumulative issue counts is driven by larger code changes rather than systematically poorer code quality."
+      },
+      "context_and_prompt_signals": {
+        "issue_linkage_effect": null,
+        "plan_presence_effect": null,
+        "description_quality": null,
+        "supporting_quote": null
+      },
+      "governance_and_triage": {
+        "repo_maturity_factors": null,
+        "ci_cd_gating": "Current CI passing does not prevent post-merge code quality issues; the paper argues that merge success and CI pass are insufficient quality signals and advocates for static analysis gates.",
+        "self_merge_bias": null,
+        "supporting_quote": "reviews of agentic bug-fix PRs should prioritize correctness checks and require full CI execution before merging."
+      },
+      "trust_vs_triviality": {
+        "rubber_stamping_risk": "All 1,210 studied PRs were merged despite 24% introducing at least one SonarQube issue; 53.3% of Claude Code PRs introduced issues. This demonstrates that reviewers approve code with latent quality defects, consistent with rubber-stamping dynamics.",
+        "trivial_code_bias": null,
+        "supporting_quote": "faster merge outcomes and higher acceptance rates do not consistently align with post-merge code quality."
+      },
+      "post_merge_quality": {
+        "technical_debt_introduced": "Total technical debt introduced per agent: Claude Code 8.9 hr (15 PRs, 53.3% with issues), Copilot 45.8 hr (106 PRs, 20.8% with issues), Cursor 39.5 hr (40 PRs, 22.5% with issues, mean 8.3 issues/PR), Devin 9.9 hr (100 PRs, 26.0% with issues), Codex 41.2 hr (949 PRs, 13.2% with issues). Code smells dominate at CRITICAL and MAJOR severities.",
+        "symbol_or_code_survival": "Top violated rules that persist post-merge: python:S1192 (duplicated string literals, 212 violations), python:S3776 (excessive cognitive complexity, 157 violations), python:S1172 (unused function parameters, 114 violations), python:S930 (incorrect number of function arguments, 23 violations \u2014 predominantly from Claude Code).",
+        "revision_required_post_merge": "Not tracked directly; the paper advocates systematic quality checks (static analysis gates) to trigger post-merge remediation but does not measure actual revision rates.",
+        "supporting_quote": "The frequent violations of duplicated literals (S1192) and high cognitive complexity (S3776) indicate that agentic fixes often introduce maintainability smells."
+      },
+      "temporal_evolution": {
+        "improving_agents": null,
+        "plateauing_agents": null,
+        "longitudinal_notes": null,
+        "supporting_quote": null
+      }
+    },
+    "rq5_gaps": {
+      "acknowledged_limitations": [
+        {
+          "theme": "granularity",
+          "limitation_text": "The study is restricted to Python repositories only and may not generalize to other programming languages.",
+          "supporting_quote": "Our findings are limited to merged, agent-generated bug-fix PRs in Python repositories from the AIDev dataset [10] and may not generalize to other languages or PR intents."
+        },
+        {
+          "theme": "runtime",
+          "limitation_text": "The study focuses exclusively on static post-merge quality signals and explicitly excludes downstream runtime and maintenance effects.",
+          "supporting_quote": "Our study lacks a matched human baseline and focuses on static post-merge quality signals, excluding downstream runtime and maintenance effects."
+        },
+        {
+          "theme": "other",
+          "limitation_text": "Agent representation in the dataset is highly imbalanced, reducing statistical power for agents with small sample sizes.",
+          "supporting_quote": "Moreover, agent representation in the dataset is highly imbalanced, with some agents appearing infrequently, thereby reducing statistical power. Accordingly, agent-level results are exploratory and interpreted with caution for agents with small sample sizes."
+        },
+        {
+          "theme": "other",
+          "limitation_text": "SonarQube's tool-defined severity labels and the use of the Community Edition may not fully reflect production risk.",
+          "supporting_quote": "Finally, SonarQube's tool-defined severity labels and the use of the Community Edition may not fully reflect production risk."
+        },
+        {
+          "theme": "other",
+          "limitation_text": "The study lacks a matched human baseline for comparison of code quality issues.",
+          "supporting_quote": "Our study lacks a matched human baseline and focuses on static post-merge quality signals, excluding downstream runtime and maintenance effects."
+        }
+      ],
+      "future_work_stated": [
+        {
+          "theme": "granularity",
+          "future_work_text": "Future work should extend the analysis to other programming languages beyond Python to test generalizability.",
+          "supporting_quote": "Our findings are limited to merged, agent-generated bug-fix PRs in Python repositories from the AIDev dataset [10] and may not generalize to other languages or PR intents."
+        },
+        {
+          "theme": "runtime",
+          "future_work_text": "Future work should incorporate runtime and maintenance effect tracking to complement static analysis findings.",
+          "supporting_quote": "Our study lacks a matched human baseline and focuses on static post-merge quality signals, excluding downstream runtime and maintenance effects."
+        }
+      ],
+      "validity_threats": {
+        "internal": "The absence of a matched human baseline means that agent-specific quality patterns cannot be compared against human-authored fix PRs; differential SonarQube analysis between base and merged commits is methodologically sound but assumes SonarQube rules are stable across commits.",
+        "external": "Restricted to Python repositories from AIDev; findings may not generalize to other languages, PR types (non-bug-fix), or proprietary codebases. Dataset is highly imbalanced, with Codex accounting for 949 of 1,210 PRs.",
+        "construct": "SonarQube Community Edition severity labels are used as quality proxies; these may not fully represent production risk or align with project-specific quality standards. Issue density normalizes by lines of code modified, which may not capture all relevant PR size dimensions.",
+        "conclusion": "A Kruskal\u2013Wallis test finds no statistically significant differences in issue density across agents, but this conclusion is undermined by severe sample imbalance; Cursor's higher median density is noted as a partial exception."
+      },
+      "dataset_limitations": "Uses AIDev dataset restricted to 1,210 merged bug-fix PRs from 206 Python repositories; highly imbalanced by agent (Codex: 949, Claude Code: 15); limited to merged PRs only, excluding unmerged contributions; restricted to Python language only.",
+      "generalizability_scope": "Python repositories on GitHub covered by AIDev; five agents (OpenAI Codex, Copilot, Devin, Cursor, Claude Code); merged bug-fix PRs only; findings most reliable for Codex and Copilot/Devin; Claude Code and Cursor results are exploratory due to small samples.",
+      "replication_package": true,
+      "agent_coverage_gaps": [],
+      "methodological_monoculture": "The study relies entirely on the AIDev dataset without independent data collection, following the same GitHub open-source mining paradigm; no enterprise, proprietary, or multi-platform data sources are introduced.",
+      "socio_technical_blindspots": "The study does not measure reviewer behavior, maintainer decision-making, developer trust in agent output, or organizational factors that influence whether quality gates are applied to agent-generated PRs; human baseline is entirely absent.",
+      "inferred_gaps": [
+        {
+          "theme": "runtime",
+          "gap_description": "Whether the BLOCKER-severity bugs introduced by merged agent fix PRs actually cause runtime failures in production is not measured.",
+          "evidence": "The paper explicitly states it 'excludes downstream runtime and maintenance effects' despite finding that bugs are 'often classified as BLOCKER' and 'likely to impact runtime behaviour in production.'"
+        },
+        {
+          "theme": "longitudinal",
+          "gap_description": "Whether introduced code smells and technical debt persist, accumulate, or are remediated over subsequent commits is not tracked.",
+          "evidence": "The paper cites prior work showing 'code smells are associated with higher change-proneness and maintenance effort and often persist once introduced' but does not follow repositories longitudinally after the PR merge."
+        },
+        {
+          "theme": "cognitive",
+          "gap_description": "How reviewer awareness and interpretation of agent-introduced code quality issues differs from human-authored issues is unmeasured.",
+          "evidence": "No human baseline is included and no reviewer-side data is collected, making it impossible to assess whether reviewers apply different scrutiny to agent versus human code."
+        },
+        {
+          "theme": "idiomatic",
+          "gap_description": "Language-specific idiomatic quality beyond SonarQube rules (e.g., Pythonic style, design patterns) is not assessed.",
+          "evidence": "Quality measurement is limited to SonarQube Community Edition rules for Python; idiomatic quality dimensions not captured by SonarQube rules are outside scope."
+        }
+      ]
+    }
+  },
+  {
+    "id": "P05",
+    "primary_outcome": "Characterization of merged vs. not-merged agentic PRs; hierarchical taxonomy of rejection patterns",
+    "binary_categories": "Merged / Not-merged",
+    "continuous_metrics": "#LOC Changes, #File Changes, #Failed CI Checks, #Review Comments, #Review Revisions (Table 1, with Cliff's delta); logistic regression coefficients; merge rates per task type per agent (Figure 1 heatmap, 11 task categories \u00d7 5 agents)",
+    "granularity": "PR-level",
+    "validation": "Y",
+    "irr": "Cohen's kappa = 0.91 (final; initial 0.55 after round 1)",
+    "rqs": "1, 2",
+    "data_source_overlap": {
+      "dataset": "AIDev-POP",
+      "dataset_reasoning": "[Section 1 / Section 2: 'the AIDev-pop dataset [26], which comprises over 33k PRs submitted by five major coding agents'; 33,596 agentic PRs matches AIDev-POP]",
+      "shares_with": [
+        "P02",
+        "P18",
+        "P21"
+      ],
+      "shares_with_reasoning": "[AIDev-POP is the popular-repos subset of AIDev used by P02, P05, P18, P21 per review metadata main.txt]",
+      "independent_subset": "Full AIDev-POP (33,596 PRs) for RQ1 quantitative; 600 randomly sampled rejected PRs (562 accessible) for RQ2 taxonomy [Section 2, Section 3]"
+    },
+    "ai_attribution_method": "Inherits AIDev-POP attribution for five coding agents: OpenAI Codex (21,799), Copilot (4,970), Devin (4,827), Cursor (1,541), Claude Code (459) [Section 3]. No independent attribution step.",
+    "rq2": {
+      "rq2_primary": true,
+      "dataset_size_rq2": "33,596 total agentic PRs; 600 rejected PRs sampled for taxonomy (38 inaccessible, leaving 562 final) [Section 3 RQ2]",
+      "rejection_sample_size": "562 rejected PRs annotated for taxonomy [Section 3 RQ2: 'leaving a final of 562 PRs for categorization']",
+      "failure_taxonomy": {
+        "exists": true,
+        "hierarchy_levels": "4 levels: Reviewer, Pull Request, Code, Agentic [Section 2 and Table 2]",
+        "total_categories": 11,
+        "categories": [
+          {
+            "name": "Abandoned/Not Reviewed",
+            "percentage": 40.6,
+            "count": 228,
+            "level": "Reviewer",
+            "reasoning": "[Table 2 Freq=228; 228/562=40.6%; paper text says '228 PRs (38%)' using original 600 denominator]",
+            "failure_stage": "Closed_Without_Engagement",
+            "failure_stage_reasoning": "[Table 2 definition: 'PR closed with no meaningful human interaction; only bots (if any) performed actions']",
+            "agent_variance": "Not reported separately by agent",
+            "agent_variance_reasoning": "[Section 3 RQ2 and Table 2 report only aggregated category frequencies; no per-agent breakdown for the 562-PR taxonomy]"
+          },
+          {
+            "name": "Duplicate PR",
+            "percentage": 25.3,
+            "count": 142,
+            "level": "Pull Request",
+            "reasoning": "[Table 2 Freq=142; 142/562=25.3%; paper text says '142 PRs (23%)' using original 600 denominator]",
+            "failure_stage": "Initial_Triage",
+            "failure_stage_reasoning": "[Table 2 definition: 'Work already exists in another PR, maintainers explicitly reference the duplicate' \u2014 closed at triage when the duplicate is identified]",
+            "agent_variance": "Not reported separately by agent",
+            "agent_variance_reasoning": "[Section 3 RQ2 reports only overall taxonomy frequencies]"
+          },
+          {
+            "name": "CI/Test Failure",
+            "percentage": 17.6,
+            "count": 99,
+            "level": "Code",
+            "reasoning": "[Table 2 Freq=99; 99/562=17.6%; Section 3 states '(17%)']",
+            "failure_stage": "Automated/Pre-Review",
+            "failure_stage_reasoning": "[Table 2 definition: 'PR fails automated build or deployment checks caused by its own changes']",
+            "agent_variance": "Not reported separately by agent for the taxonomy; however the complementary RQ1 analysis shows Copilot has the lowest merge rate (43.04%) and higher CI-fail incidence across all agents \u2014 see rejection_factors_quantitative '#Failed CI Checks'",
+            "agent_variance_reasoning": "[Table 2 does not split by agent; see Figure 2c and Table 1 for the population-level CI-fail effect]"
+          },
+          {
+            "name": "Unwanted Feature",
+            "percentage": 4.3,
+            "count": 24,
+            "level": "Pull Request",
+            "reasoning": "[Table 2 Freq=24; Section 3: '24 PRs (4%)']",
+            "failure_stage": "Initial_Triage",
+            "failure_stage_reasoning": "[Table 2 definition: 'Maintainers state that the feature is unnecessary, misaligned, or not intended' \u2014 closed at triage without deep iteration]",
+            "agent_variance": "Not reported separately by agent",
+            "agent_variance_reasoning": "[Table 2 aggregate only]"
+          },
+          {
+            "name": "Incorrect Implementation",
+            "percentage": 3.4,
+            "count": 19,
+            "level": "Code",
+            "reasoning": "[Table 2 Freq=19; Section 3: '(19; 3%)']",
+            "failure_stage": "Iterative_Review_Loop",
+            "failure_stage_reasoning": "[Table 2 definition: 'Implementation is technically incorrect or solves the wrong problem despite a correct task description' \u2014 surfaces when reviewers examine the code]",
+            "agent_variance": "Not reported separately by agent",
+            "agent_variance_reasoning": "[Table 2 aggregate only]"
+          },
+          {
+            "name": "Incomplete Implementation",
+            "percentage": 2.7,
+            "count": 15,
+            "level": "Code",
+            "reasoning": "[Table 2 Freq=15; Section 3: '(15; 2%)']",
+            "failure_stage": "Iterative_Review_Loop",
+            "failure_stage_reasoning": "[Table 2 definition: 'Contribution lacks required logic or completeness; reviewers flag missing or insufficient work']",
+            "agent_variance": "Not reported separately by agent",
+            "agent_variance_reasoning": "[Table 2 aggregate only]"
+          },
+          {
+            "name": "Non-Functional PR",
+            "percentage": 2.3,
+            "count": 13,
+            "level": "Pull Request",
+            "reasoning": "[Table 2 Freq=13; Section 3: '(13; 2%)']",
+            "failure_stage": "Initial_Triage",
+            "failure_stage_reasoning": "[Table 2 definition: 'PR contains only setup, configuration, or scaffolding changes without functional contribution' \u2014 typically rejected at triage]",
+            "agent_variance": "Not reported separately by agent",
+            "agent_variance_reasoning": "[Table 2 aggregate only]"
+          },
+          {
+            "name": "Misalignment",
+            "percentage": 1.6,
+            "count": 9,
+            "level": "Agentic",
+            "reasoning": "[Table 2 Freq=9; Section 3: '(9; 1%)' \u2014 agent fails to act on reviewer feedback]",
+            "failure_stage": "Iterative_Review_Loop",
+            "failure_stage_reasoning": "[Section 3 RQ2: 'agents repeatedly fail to follow explicit reviewer instructions or misunderstand requested changes, even after multiple rounds of feedback' \u2014 explicit multi-round review loop]",
+            "agent_variance": "Not reported separately by agent",
+            "agent_variance_reasoning": "[Table 2 aggregate only]"
+          },
+          {
+            "name": "Wrong Task Description",
+            "percentage": 1.2,
+            "count": 7,
+            "level": "Pull Request",
+            "reasoning": "[Table 2 Freq=7]",
+            "failure_stage": "Initial_Triage",
+            "failure_stage_reasoning": "[Table 2 definition: 'PR description reflects misunderstanding of the task or intended change' \u2014 surfaces immediately when reviewer reads the description]",
+            "agent_variance": "Not reported separately by agent",
+            "agent_variance_reasoning": "[Table 2 aggregate only]"
+          },
+          {
+            "name": "License Issues",
+            "percentage": 0.7,
+            "count": 4,
+            "level": "Agentic",
+            "reasoning": "[Table 2 Freq=4; Section 3: '4 PRs (<1%)']",
+            "failure_stage": "Initial_Triage",
+            "failure_stage_reasoning": "[Section 3 RQ2: 'Reviewers flag license or ownership concerns related to agent-generated content' \u2014 raised on first maintainer inspection]",
+            "agent_variance": "Not reported separately by agent",
+            "agent_variance_reasoning": "[Table 2 aggregate only]"
+          },
+          {
+            "name": "Wrong Branch",
+            "percentage": 0.4,
+            "count": 2,
+            "level": "Pull Request",
+            "reasoning": "[Table 2 Freq=2]",
+            "failure_stage": "Initial_Triage",
+            "failure_stage_reasoning": "[Table 2 definition: 'PR targets the incorrect branch and must be resubmitted to the proper one' \u2014 closed immediately at triage]",
+            "agent_variance": "Not reported separately by agent",
+            "agent_variance_reasoning": "[Table 2 aggregate only]"
+          }
+        ]
+      },
+      "rejection_factors_quantitative": [
+        {
+          "factor": "#LOC Changes",
+          "operationalization": "Total added + removed lines per PR (log10 scale for distributions)",
+          "statistical_method": "Logistic regression + Cliff's delta",
+          "effect_direction": "Larger LOC decreases merge probability",
+          "effect_size_or_statistic": "Coeff=-2.8e-06, p~1%, OR=99%, Cliff's delta=-0.17 [Table 1]",
+          "reasoning": "[Table 1; Section 3: 'difference in total lines of code changes is 17%']",
+          "factor_category": "Technical/Code_Metric",
+          "factor_category_reasoning": "[Measures raw code size of the change; a technical/code-level metric]",
+          "agent_variance": "Not reported separately by agent; population-level only. Section 3 RQ1 notes Codex has the highest merge rate (82.59%) and Copilot the lowest (43.04%), implying agent-level differences in size sensitivity, but no per-agent coefficient is estimated",
+          "agent_variance_reasoning": "[Table 1 reports pooled coefficients; merge-rate variation per agent appears only in descriptive Section 3 prose, not in the regression]",
+          "controls_used": [],
+          "controls_reasoning": "[Table 1 presents each characteristic with its own univariate coefficient; no multivariate model with covariates is described. Section 2 states: 'we use logistic regression modeling to see how effective these characteristics are in predicting the outcome' \u2014 prediction-style univariate analysis]",
+          "population_filter": "All 33,596 agentic PRs in AIDev-POP [Section 2/3]",
+          "population_filter_reasoning": "[RQ1 quantitative analysis is over the full AIDev-POP set of 33,596 PRs; no stratification for the regression]",
+          "counterfactual_baseline": "within-agentic-split",
+          "counterfactual_baseline_reasoning": "[Compares merged vs not-merged within agentic PRs; no human baseline in Table 1]",
+          "evidence_strength": "correlational",
+          "evidence_strength_reasoning": "[Observational logistic regression + effect size without causal identification; Section 3 explicitly frames this as association/prediction]"
+        },
+        {
+          "factor": "#File Changes",
+          "operationalization": "Number of files modified per PR",
+          "statistical_method": "Logistic regression + Cliff's delta",
+          "effect_direction": "More files decreases merge probability",
+          "effect_size_or_statistic": "Coeff=-0.0011, p~1%, OR=99%, Cliff's delta=-0.10 [Table 1]",
+          "reasoning": "[Table 1; Section 3: 'difference in number of changed files is 10%']",
+          "factor_category": "Task_Complexity",
+          "factor_category_reasoning": "[Number of files modified is a structural proxy for task scope / change complexity rather than purely code volume]",
+          "agent_variance": "Not reported separately by agent",
+          "agent_variance_reasoning": "[Table 1 pooled coefficients; no per-agent estimate]",
+          "controls_used": [],
+          "controls_reasoning": "[Univariate coefficient in Table 1; no multivariate controls described]",
+          "population_filter": "All 33,596 agentic PRs in AIDev-POP [Section 2/3]",
+          "population_filter_reasoning": "[Same population as the other Table 1 variables]",
+          "counterfactual_baseline": "within-agentic-split",
+          "counterfactual_baseline_reasoning": "[Merged vs not-merged within agentic PRs only]",
+          "evidence_strength": "correlational",
+          "evidence_strength_reasoning": "[Observational logistic regression without causal identification]"
+        },
+        {
+          "factor": "#Failed CI Checks",
+          "operationalization": "Number of failed check-runs from last PR commit (GitHub API)",
+          "statistical_method": "Logistic regression + Cliff's delta",
+          "effect_direction": "Each additional failed CI check decreases merge odds by ~15%",
+          "effect_size_or_statistic": "Coeff=-0.1579, p~1%, OR=85%, Cliff's delta=-0.24 [Table 1]",
+          "reasoning": "[Table 1; Section 3: 'each additional failed CI check decreases the odds of a merge by about 15%']",
+          "factor_category": "Technical/Code_Metric",
+          "factor_category_reasoning": "[CI check-runs are automated technical signals on code correctness; categorized as a technical/code metric per the task instructions' example]",
+          "agent_variance": "Not reported separately by agent; Figure 2c shows population-level density difference. Descriptive task-level merge-rate heatmap (Figure 1) implies Copilot struggles on CI tasks (0.63) while Codex excels (0.87), suggesting agent heterogeneity but no explicit per-agent CI coefficient",
+          "agent_variance_reasoning": "[Table 1 pooled; Figure 1 shows CI-task merge-rate differences across agents]",
+          "controls_used": [],
+          "controls_reasoning": "[Univariate coefficient in Table 1; no multivariate controls described]",
+          "population_filter": "All 33,596 agentic PRs in AIDev-POP [Section 2/3]",
+          "population_filter_reasoning": "[Same population as other Table 1 variables]",
+          "counterfactual_baseline": "within-agentic-split",
+          "counterfactual_baseline_reasoning": "[Merged vs not-merged within agentic PRs only]",
+          "evidence_strength": "correlational",
+          "evidence_strength_reasoning": "[Observational logistic regression without causal identification]"
+        },
+        {
+          "factor": "#Review Comments",
+          "operationalization": "Number of review comments per PR",
+          "statistical_method": "Logistic regression + Cliff's delta",
+          "effect_direction": "NOT statistically significant (p~48%)",
+          "effect_size_or_statistic": "Coeff=-0.0028, p~48%, Cliff's delta=-0.05 [Table 1]",
+          "reasoning": "[Table 1; Section 3: 'all variables except #review comments and #review revisions are significant']",
+          "factor_category": "Socio_Technical/Communication",
+          "factor_category_reasoning": "[Review comments capture reviewer-agent communication volume; matches the example mapping provided in the task prompt]",
+          "agent_variance": "Not reported separately by agent",
+          "agent_variance_reasoning": "[Table 1 pooled; no per-agent estimate]",
+          "controls_used": [],
+          "controls_reasoning": "[Univariate coefficient in Table 1]",
+          "population_filter": "All 33,596 agentic PRs in AIDev-POP [Section 2/3]",
+          "population_filter_reasoning": "[Same population as other Table 1 variables]",
+          "counterfactual_baseline": "within-agentic-split",
+          "counterfactual_baseline_reasoning": "[Merged vs not-merged within agentic PRs only]",
+          "evidence_strength": "correlational",
+          "evidence_strength_reasoning": "[Observational logistic regression; null result]"
+        },
+        {
+          "factor": "#Review Revisions",
+          "operationalization": "Total additions + deletions during review cycles",
+          "statistical_method": "Logistic regression + Cliff's delta",
+          "effect_direction": "NOT statistically significant (p~67%)",
+          "effect_size_or_statistic": "Coeff=-1.6e-05, p~67%, Cliff's delta=-0.03 [Table 1]",
+          "reasoning": "[Table 1; Section 3: not significant at p<0.05]",
+          "factor_category": "Socio_Technical/Communication",
+          "factor_category_reasoning": "[Review revisions quantify the iterative revision loop between reviewers and the agent; a socio-technical communication/collaboration metric]",
+          "agent_variance": "Not reported separately by agent",
+          "agent_variance_reasoning": "[Table 1 pooled; no per-agent estimate]",
+          "controls_used": [],
+          "controls_reasoning": "[Univariate coefficient in Table 1]",
+          "population_filter": "All 33,596 agentic PRs in AIDev-POP [Section 2/3]",
+          "population_filter_reasoning": "[Same population as other Table 1 variables]",
+          "counterfactual_baseline": "within-agentic-split",
+          "counterfactual_baseline_reasoning": "[Merged vs not-merged within agentic PRs only]",
+          "evidence_strength": "correlational",
+          "evidence_strength_reasoning": "[Observational logistic regression; null result]"
+        }
+      ]
+    },
+    "rq3_advanced_effort": {
+      "effort_proxies_reported": {
+        "proxy_list": "#LOC Changes, #File Changes, #Failed CI Checks, #Review Comments, #Review Revisions",
+        "primary_proxy_family": "Interaction",
+        "comparison_scope": "MvR (Merged vs Rejected)",
+        "direct_quote": "we compute a) the number of review comments in a PR (#Review Comments), and b) the number of review revisions each PR receives (#Review Revisions). Review revisions are the total number of additions and deletions by the developers during review cycles of the PRs."
+      },
+      "effort_timeline": {
+        "pre_review_triage_evidence": "40.6% of rejected PRs (228/562) were abandoned without any meaningful human reviewer interaction \u2014 the largest single rejection category.",
+        "pre_review_quote": "Reviewer-level abandonment is the most frequent rejection pattern, accounting for 228 PRs (38%). These PRs were left without any meaningful human reviewer interaction, often after prolonged inactivity or automated closure.",
+        "active_iteration_evidence": "Not-merged PRs tend to receive approximately 5% more review comments and 3% more revisions than merged PRs. CI/Test Failure accounts for 17.6% of rejections (99 PRs). Misalignment cases (9 PRs) involve multiple rounds of failed feedback.",
+        "active_iteration_quote": "not-merged PRs often undergo extensive reviewer discussion and iterative refinement until a final decision is made to leave them open or mark them as rejected.",
+        "post_merge_remediation": null,
+        "post_merge_quote": null
+      },
+      "rework_attribution": {
+        "requires_revision_percentage": null,
+        "agent_authored_revisions_percentage": null,
+        "rework_magnitude": "Cliff's delta for #Review Revisions = -0.03 (not significant); #LOC Changes delta = -0.17; #File Changes delta = -0.10",
+        "qualitative_notes": "Review revisions (total additions + deletions during review) are not a statistically significant predictor of rejection (p~67%), suggesting rework volume alone does not distinguish merged from not-merged PRs.",
+        "supporting_quote": "all variables except #review comments and #review revisions are significant (threshold at 0.05)."
+      },
+      "baseline_comparison": {
+        "agentic_vs_human_direction": "NotReported",
+        "key_delta": null,
+        "supporting_quote": null
+      },
+      "agent_variance": {
+        "cross_agent_effort_reported": true,
+        "fastest_agent": "OpenAI Codex \u2014 highest overall merge rate (82.59%); highest merge rates across nearly all task categories including documentation (0.92), CI (0.86), build (0.87)",
+        "slowest_agent": "Copilot \u2014 lowest overall merge rate (43.04%); lowest rates in feature (0.38), test (0.37), and performance (0.27)",
+        "statistical_test": "Logistic regression (univariate per characteristic) + Cliff's delta effect size; kernel density estimation for distribution visualization",
+        "supporting_quote": "Copilot exhibits the lowest merge rate, with only 43.04% (2,139) of its PRs being merged."
+      },
+      "cognitive_friction": {
+        "hallucination_tax": null,
+        "hallucination_quote": null,
+        "alien_logic_or_style": null,
+        "trust_deficit": "40.6% abandonment rate for rejected PRs indicates reviewers frequently disengage from agentic contributions entirely; misalignment cases show agents failing to act on explicit instructions even after multiple feedback rounds.",
+        "trust_deficit_quote": "agents repeatedly fail to follow explicit reviewer instructions or misunderstand requested changes, even after multiple rounds of feedback."
+      },
+      "rubber_stamping_evidence": {
+        "exists": false,
+        "fast_merge_metrics": null,
+        "rapid_deletion_metrics": null,
+        "supporting_quote": null
+      },
+      "effort_prediction_model": {
+        "model_exists": true,
+        "model_type": "Logistic regression (univariate per characteristic)",
+        "top_features": "#Failed CI Checks (OR=85%, Cliff's delta=-0.24), #LOC Changes (OR=99%, Cliff's delta=-0.17), #File Changes (OR=99%, Cliff's delta=-0.10)",
+        "performance_metric": "Odds ratios and Cliff's delta effect sizes reported per feature; no aggregate model accuracy (AUC/F1) reported",
+        "supporting_quote": "each additional failed CI check decreases the odds of a merge by about 15%."
+      },
+      "automation_and_governance_mitigation": {
+        "ci_cd_reliance": "#Failed CI Checks is the strongest predictor of non-merge (Cliff's delta=-0.24, OR=85%); not-merged PRs show a noticeably heavier tail of CI failures while merged PRs cluster near zero.",
+        "auto_merge_policies": null,
+        "access_control": null,
+        "supporting_quote": "Not-merged PRs show a noticeably heavier tail, with many PRs accumulating multiple failing check runs. In contrast, merged PRs cluster sharply near zero, indicating that most merged contributions pass their checks with little or no failure."
+      }
+    },
+    "rq4_advanced_success_factors": {
+      "aggregate_success_metrics": {
+        "overall_acceptance_rate": 71.48,
+        "fast_merge_definition": null,
+        "evidence_basis": "Descriptive counts across all 33,596 agentic PRs in AIDev-POP: 24,014 merged (71.48%). Per-agent merge rates reported descriptively. Logistic regression used to quantify characteristic-level predictors.",
+        "supporting_quote": "Across all agents, 71.48% of PRs (24,014) are successfully merged."
+      },
+      "human_baseline_comparison": {
+        "human_acceptance_rate": null,
+        "agentic_vs_human_direction": "NotReported",
+        "key_delta": null,
+        "supporting_quote": null
+      },
+      "agent_specific_success": {
+        "highest_performing_agent": "OpenAI Codex: 82.59% merge rate (18,004 of 21,799 PRs merged); highest rates across nearly all 11 task categories",
+        "lowest_performing_agent": "Copilot: 43.04% merge rate (2,139 of 4,970 PRs merged); lowest rates in feature (0.38), test (0.37), and performance (0.27)",
+        "evidence_type": "Descriptive",
+        "paradigm_explanation": "The paper notes that Codex handles the largest volume and achieves the highest merge rate without explaining why mechanistically. Copilot's low rate is consistent with findings from P02 (dominated by RAPR and IIF failure modes). No causal explanation is offered for agent-level differences.",
+        "supporting_quote": "Despite handling the largest volume of contributions, OpenAI Codex achieves the highest merge rate, with 82.59% (18,004) of its PRs being accepted. Copilot exhibits the lowest merge rate, with only 43.04% (2,139) of its PRs being merged."
+      },
+      "domain_and_task_amenability": {
+        "highly_amenable_tasks": "Documentation (84% merge rate across agents), CI (79%), and build (74%) tasks achieve the highest merge success rates across agents.",
+        "low_amenability_tasks": "Performance (55%) and fix/bug-fix (64%) tasks display the lowest merge rates overall.",
+        "task_complexity_notes": "Tasks involving documentation, CI, and build changes tend to merge more easily, whereas categories requiring more complex or subjective changes (performance, features) show lower merge rates. The heatmap (Figure 1) shows Codex consistently outperforms others on all task types.",
+        "supporting_quote": "tasks with consistently higher merge rates include documentations (84%), CI (79%), and build (74%). In contrast, performance (55%) and fix (64%) display the lowest merge rates overall."
+      },
+      "pr_artifact_characteristics": {
+        "size_and_scope": "Not-merged PRs introduce larger LOC changes (Cliff's delta=-0.17, OR=99%) and touch more files (Cliff's delta=-0.10, OR=99%) than merged PRs. Smaller, focused PRs are significantly more likely to be merged.",
+        "deletion_aversion": null,
+        "code_complexity_impact": null,
+        "test_presence_impact": "CI/Test Failure is the dominant code-level rejection cause (99 of 562 rejected PRs, 17.6%). Each additional failed CI check reduces merge odds by ~15% (OR=85%, Cliff's delta=-0.24), the strongest predictor in the model.",
+        "supporting_quote": "each additional failed CI check decreases the odds of a merge by about 15%."
+      },
+      "context_and_prompt_signals": {
+        "issue_linkage_effect": null,
+        "plan_presence_effect": null,
+        "description_quality": "Wrong task descriptions account for 7 rejected PRs (1%); maintainers respond with 'Sorry, I don't know what this is, but it doesn't look like it belongs in our repo.' PR description quality is thus a minor but identifiable rejection factor.",
+        "supporting_quote": null
+      },
+      "governance_and_triage": {
+        "repo_maturity_factors": null,
+        "ci_cd_gating": "#Failed CI Checks is the strongest predictor of non-merge (Cliff's delta=-0.24, OR=85%). Not-merged PRs show a noticeably heavier tail of CI failures; merged PRs cluster near zero failures.",
+        "self_merge_bias": null,
+        "supporting_quote": "Not-merged PRs show a noticeably heavier tail, with many PRs accumulating multiple failing check runs. In contrast, merged PRs cluster sharply near zero, indicating that most merged contributions pass their checks with little or no failure."
+      },
+      "trust_vs_triviality": {
+        "rubber_stamping_risk": null,
+        "trivial_code_bias": "40.6% of rejected PRs were abandoned without any review, suggesting reviewers frequently ignore agentic PRs rather than engaging with even trivial ones. Among reviewed PRs, duplicate submissions (25.3%) and non-functional PRs (2.3%) indicate that trivial or redundant contributions dominate the rejection pool.",
+        "supporting_quote": "Reviewer-level abandonment is the most frequent rejection pattern, accounting for 228 PRs (38%). These PRs were left without any meaningful human reviewer interaction, often after prolonged inactivity or automated closure."
+      },
+      "post_merge_quality": {
+        "technical_debt_introduced": null,
+        "symbol_or_code_survival": null,
+        "revision_required_post_merge": null,
+        "supporting_quote": null
+      },
+      "temporal_evolution": {
+        "improving_agents": null,
+        "plateauing_agents": null,
+        "longitudinal_notes": null,
+        "supporting_quote": null
+      }
+    },
+    "rq5_gaps": {
+      "acknowledged_limitations": [
+        {
+          "theme": "trust",
+          "limitation_text": "A substantial fraction of agentic PRs (38%) fail due to reviewer abandonment with no meaningful human engagement, which the study characterizes but cannot fully explain.",
+          "supporting_quote": "Reviewer-level abandonment is the most frequent rejection pattern, accounting for 228 PRs (38%). These PRs were left without any meaningful human reviewer interaction, often after prolonged inactivity or automated closure, indicating that a substantial fraction of agentic PRs fail before entering active review."
+        },
+        {
+          "theme": "other",
+          "limitation_text": "38 of the 600 sampled PRs were inaccessible at the time of analysis due to deletion or archival, reducing the effective qualitative sample.",
+          "supporting_quote": "We note that 38 PRs were no longer accessible at the time of analysis due to deletion or archival, leaving a total of 562 PRs for categorization."
+        },
+        {
+          "theme": "other",
+          "limitation_text": "The study's qualitative taxonomy captures primary rejection reasons only and may miss multi-causal failure scenarios.",
+          "supporting_quote": "two authors independently label each PR with its primary reason for rejection."
+        }
+      ],
+      "future_work_stated": [
+        {
+          "theme": "selfcorrect",
+          "future_work_text": "Future work should improve agents' ability to adhere to project contribution norms and validate submissions against CI pipelines before opening new PRs.",
+          "supporting_quote": "Improving the success of future agentic-AI workflows would require improving agents' ability to identify existing or ongoing work, adhere to project contribution norms, decompose tasks into localized changes, and validate submissions against CI pipelines before opening new PRs."
+        },
+        {
+          "theme": "trust",
+          "future_work_text": "Future work should investigate socio-technical factors such as reviewer abandonment and how agents can be designed to be more context-aware and collaboration-sensitive.",
+          "supporting_quote": "By characterizing the failure patterns of not-merged agentics PRs, our study provides empirical grounding for the design of more context-aware and collaboration-sensitive AI coding agents, and informs future research on integrating such agents into real-world software development workflows."
+        }
+      ],
+      "validity_threats": {
+        "internal": "Inter-rater reliability for qualitative coding started at Cohen's kappa of 0.55 (moderate) before taxonomy refinement and reached 0.91 after; initial disagreements introduce subjectivity risk. PRs labeled with only one primary reason may mask multi-causal failures.",
+        "external": "Dataset covers only GitHub public repositories from the AIDev-pop dataset (more than 100 stars); findings may not generalize to proprietary codebases, smaller projects, or repositories using agents not in the dataset.",
+        "construct": "Merge outcome is used as the primary success criterion; this does not capture post-merge quality, runtime behavior, or long-term maintainability. CI failure status is based on the last commit's check-run status, which may not reflect the full CI history of the PR.",
+        "conclusion": "Effect sizes (Cliff's delta) are used instead of p-values due to large dataset size (33k PRs); the logistic regression model's predictive power for merge outcome is limited, with review comments and revisions not reaching significance."
+      },
+      "dataset_limitations": "Uses AIDev-pop dataset of 33,596 PRs from GitHub repositories with more than 100 stars; highly dominated by OpenAI Codex (21,799 PRs); Claude Code is severely underrepresented (459 PRs); qualitative analysis covers only 600 rejected PRs stratified across five agents; no temporal window specified beyond dataset collection period.",
+      "generalizability_scope": "Open-source GitHub repositories with more than 100 stars covered by AIDev-pop; five agents (OpenAI Codex, GitHub Copilot, Devin, Cursor, Claude Code); quantitative findings most robust for Codex; qualitative taxonomy derived from 562 accessible rejected PRs.",
+      "replication_package": true,
+      "agent_coverage_gaps": [],
+      "methodological_monoculture": "The study relies entirely on the AIDev-pop dataset without independent data collection, following the same GitHub open-source mining paradigm as the other MSR 2026 papers in this cluster; no enterprise, proprietary, or non-GitHub data sources are introduced.",
+      "socio_technical_blindspots": "The study identifies reviewer abandonment as the leading rejection cause but does not measure reviewer fatigue, maintainer workload, organizational policies governing AI-generated contributions, or the psychological dimensions of trust in agent output; enterprise-level governance factors such as legal review, CLA compliance infrastructure, and team-level AI adoption policies are also outside scope.",
+      "inferred_gaps": [
+        {
+          "theme": "cognitive",
+          "gap_description": "Reviewer cognitive load and fatigue that produce the 38% abandonment rate are characterized as outcomes but not measured as causal factors.",
+          "evidence": "The study finds that 38% of rejected PRs receive no meaningful human engagement, noting 'prolonged inactivity or automated closure,' but does not measure why reviewers disengage or what workload conditions drive abandonment."
+        },
+        {
+          "theme": "runtime",
+          "gap_description": "Post-merge quality and runtime effects of the 71.48% of PRs that are successfully merged are entirely outside the study scope.",
+          "evidence": "The study's focus is exclusively on not-merged PRs; it explicitly does not assess whether merged agentic contributions introduce runtime defects or long-term maintainability issues."
+        },
+        {
+          "theme": "longitudinal",
+          "gap_description": "How rejection patterns and agent alignment evolve as agents iterate on reviewer feedback across multiple PR submissions is not tracked.",
+          "evidence": "The taxonomy identifies 'misalignment' as an agentic failure where 'agents repeatedly fail to follow explicit reviewer instructions,' but the study does not track whether agents improve alignment over successive PR attempts within a repository."
+        },
+        {
+          "theme": "multiagent",
+          "gap_description": "How agents coordinate or duplicate work when multiple agents are simultaneously active in a repository is not measured beyond noting duplicate PRs.",
+          "evidence": "Duplicate PRs account for 23% of rejections, suggesting multi-agent or agent-human coordination failures, but the study does not analyze how concurrent agent activity within a repository contributes to duplication."
+        }
+      ]
+    }
+  }
+]
